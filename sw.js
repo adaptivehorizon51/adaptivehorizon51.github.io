@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ah51-portfolio-v11';
+const CACHE_NAME = 'ah51-portfolio-v14';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -24,15 +24,18 @@ self.addEventListener('install', (event) => {
           await cache.put(asset, response);
         })
       )
-    )
+    ).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
-    )
+    Promise.all([
+      caches.keys().then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      ),
+      self.clients.claim()
+    ])
   );
 });
 
@@ -88,11 +91,13 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(normalizedUrl, { ignoreSearch: true });
-      if (cached) return cached;
       const fresh = await networkPromise;
-      return fresh || new Response('', { status: 504, statusText: 'Offline' });
+      if (fresh) return fresh;
+      const cache = await caches.open(CACHE_NAME);
+      return (
+        (await cache.match(normalizedUrl, { ignoreSearch: true })) ||
+        new Response('', { status: 504, statusText: 'Offline' })
+      );
     })()
   );
 });
