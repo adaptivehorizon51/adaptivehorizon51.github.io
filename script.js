@@ -2,13 +2,18 @@ const translations = {
   id: {
     page_title:'Adaptive Horizon 5.1 — Proyek Embedded & Digital', page_description:'Portofolio Adaptive Horizon 5.1 — proyek ESP32, embedded, audio, dan web.',
     nav_label:'Navigasi utama', brand_home:'Adaptive Horizon beranda', language_label:'Pilih bahasa', language_indonesian:'Bahasa Indonesia', language_english:'Bahasa Inggris', language_malay:'Bahasa Melayu', language_czech:'Bahasa Ceko', language_russian:'Bahasa Rusia', share_label:'Bagikan situs web', hero_art_label:'Ilustrasi papan sirkuit digital', social_label:'Media sosial', back_top:'Kembali ke atas',
-    skip:'Lewati ke konten', nav_work:'Proyek', nav_about:'Tentang', nav_connect:'Kontak',
+    skip:'Lewati ke konten', nav_work:'Proyek', nav_demo:'Demo', nav_about:'Tentang', nav_connect:'Kontak',
     hero_kicker:'ESP32 · EMBEDDED · WEB', hero_before:'Merancang ide menjadi', hero_accent:'sesuatu yang nyata.', tag_firmware:'firmware', tag_audio:'audio', tag_web:'antarmuka web', flow_idea:'IDE', flow_prototype:'PROTOTIPE', flow_build:'RACIKAN',
     hero_lede:'Saya membangun proyek IoT dan embedded dari firmware sampai antarmuka yang dipakai orang.',
     hero_cta:'Lihat proyek', github_profile:'Profil GitHub', hero_status:'Sedang membangun hal baru', hero_location:'Berbasis di Indonesia', scroll_hint:'Gulir untuk menjelajah',
     work_kicker:'KARYA PILIHAN', work_title:'Proyek yang sedang saya bangun.', project_count:'PROYEK', audio_type:'AUDIO · EMBEDDED', wireless_receiver:'PENERIMA AUDIO NIRKABEL', ready_to_play:'SIAP DIPUTAR', sync_preview:'PRATINJAU SINKRONISASI',
     audio_desc:'Penerima audio Bluetooth berbasis ESP32 dengan A2DP, equalizer 9-band, dan keluaran DAC I2S.',
     open_repo:'Buka repositori', lyrics_type:'IOT · DISPLAY', lyrics_desc:'Tampilan lirik karaoke untuk LCD 16×2 dengan dashboard Wi-Fi dan kontrol sinkronisasi.',
+    pico_type:'FIRMWARE · NAVIGASI', pico_desc:'Mode navigasi embedded dengan peta vektor, layar TFT/OLED, dan komunikasi USB serial dari aplikasi Android.', offline_maps:'Peta offline', try_demo:'Coba demo interaktif',
+    independent_type:'ANDROID · NAVIGASI', independent_desc:'Aplikasi navigasi Android yang meneruskan petunjuk belokan, lokasi, dan notifikasi ke perangkat SurroundPico melalui USB.', notification_bridge:'Notifikasi', see_simulation:'Lihat simulasi',
+    demo_kicker:'COBA LANGSUNG · SIMULASI', demo_title:'Rasakan navigasinya.', demo_badge:'SIMULASI INTERAKTIF', demo_intro:'Ubah arah, kecepatan, atau kirim notifikasi untuk melihat bagaimana petunjuk tampil di layar perangkat. Ini simulasi web, bukan koneksi langsung ke hardware.',
+    tft_caption:'TFT · PETA RUTE', oled_caption:'OLED · PETUNJUK', oled_connected:'TERHUBUNG', choose_turn:'Pilih petunjuk belokan', turn_left:'Belok kiri', turn_right:'Belok kanan', turn_straight:'Lurus', turn_arrive:'Tiba di tujuan',
+    speed_label:'Kecepatan simulasi', notification_label:'Coba notifikasi', notification_placeholder:'Contoh: Pesan baru dari Rani', send_notification:'Kirim ke OLED', demo_status:'USB serial tersambung (simulasi)', demo_road_name:'Jl. Pahlawan', demo_devices:'Simulasi layar navigasi', map_label:'Peta rute simulasi',
     project_note:'Daftar proyek akan bertambah seiring eksperimen baru siap dibagikan.', about_kicker:'TENTANG SAYA',
     about_title:'Suka menghubungkan hardware dan software.',
     about_text:'Fokus saya ada pada sistem embedded, perangkat ESP32, dan pengalaman digital yang mudah digunakan. Saya belajar dengan membuat, menguji, lalu menyempurnakan setiap proyek.',
@@ -21,13 +26,18 @@ const translations = {
   en: {
     page_title:'Adaptive Horizon 5.1 — Embedded & Digital Projects', page_description:'Adaptive Horizon 5.1 portfolio — ESP32, embedded, audio, and web projects.',
     nav_label:'Main navigation', brand_home:'Adaptive Horizon home', language_label:'Choose language', language_indonesian:'Indonesian', language_english:'English', language_malay:'Malay', language_czech:'Czech', language_russian:'Russian', share_label:'Share website', hero_art_label:'Digital circuit board illustration', social_label:'Social media', back_top:'Back to top',
-    skip:'Skip to content', nav_work:'Projects', nav_about:'About', nav_connect:'Contact',
+    skip:'Skip to content', nav_work:'Projects', nav_demo:'Demo', nav_about:'About', nav_connect:'Contact',
     hero_kicker:'ESP32 · EMBEDDED · WEB', hero_before:'Turning ideas into', hero_accent:'things you can use.', tag_firmware:'firmware', tag_audio:'audio', tag_web:'web UI', flow_idea:'IDEA', flow_prototype:'PROTOTYPE', flow_build:'BUILD',
     hero_lede:'I build IoT and embedded projects, from firmware to the interfaces people use.',
     hero_cta:'Explore projects', github_profile:'GitHub profile', hero_status:'Building something new', hero_location:'Based in Indonesia', scroll_hint:'Scroll to explore',
     work_kicker:'SELECTED WORK', work_title:'Projects I’m building.', project_count:'PROJECTS', audio_type:'AUDIO · EMBEDDED', wireless_receiver:'WIRELESS AUDIO RECEIVER', ready_to_play:'READY TO PLAY', sync_preview:'SYNC PREVIEW',
     audio_desc:'An ESP32 Bluetooth audio receiver with A2DP, a 9-band equalizer, and I2S DAC output.',
     open_repo:'Open repository', lyrics_type:'IOT · DISPLAY', lyrics_desc:'Karaoke lyrics for a 16×2 LCD, with a Wi-Fi dashboard and sync controls.',
+    pico_type:'FIRMWARE · NAVIGATION', pico_desc:'An embedded navigation mode with vector maps, TFT/OLED displays, and a USB serial link to an Android app.', offline_maps:'Offline maps', try_demo:'Try interactive demo',
+    independent_type:'ANDROID · NAVIGATION', independent_desc:'An Android navigation app that sends turn guidance, location, and notifications to SurroundPico over USB.', notification_bridge:'Notifications', see_simulation:'View simulation',
+    demo_kicker:'TRY IT · SIMULATION', demo_title:'Take navigation for a spin.', demo_badge:'INTERACTIVE SIMULATION', demo_intro:'Change the turn, adjust speed, or send a notification to see how guidance appears on the displays. This is a web simulation, not a live hardware connection.',
+    tft_caption:'TFT · ROUTE MAP', oled_caption:'OLED · GUIDANCE', oled_connected:'CONNECTED', choose_turn:'Choose a turn instruction', turn_left:'Turn left', turn_right:'Turn right', turn_straight:'Continue straight', turn_arrive:'Arrive at destination',
+    speed_label:'Simulation speed', notification_label:'Try a notification', notification_placeholder:'Example: New message from Alex', send_notification:'Send to OLED', demo_status:'USB serial connected (simulated)', demo_road_name:'Pahlawan Street', demo_devices:'Navigation display simulation', map_label:'Simulated route map',
     project_note:'More projects will appear as new experiments are ready to share.', about_kicker:'ABOUT ME',
     about_title:'Bringing hardware and software together.',
     about_text:'I focus on embedded systems, ESP32 devices, and digital experiences that are straightforward to use. I learn by building, testing, and improving each project.',
@@ -40,13 +50,18 @@ const translations = {
   ms: {
     page_title:'Adaptive Horizon 5.1 — Projek Embedded & Digital', page_description:'Portfolio Adaptive Horizon 5.1 — projek ESP32, embedded, audio dan web.',
     nav_label:'Navigasi utama', brand_home:'Laman utama Adaptive Horizon', language_label:'Pilih bahasa', language_indonesian:'Bahasa Indonesia', language_english:'Bahasa Inggeris', language_malay:'Bahasa Melayu', language_czech:'Bahasa Ceko', language_russian:'Bahasa Rusia', share_label:'Kongsi laman web', hero_art_label:'Ilustrasi papan litar digital', social_label:'Media sosial', back_top:'Kembali ke atas',
-    skip:'Langkau ke kandungan', nav_work:'Projek', nav_about:'Tentang', nav_connect:'Hubungi',
+    skip:'Langkau ke kandungan', nav_work:'Projek', nav_demo:'Demo', nav_about:'Tentang', nav_connect:'Hubungi',
     hero_kicker:'ESP32 · EMBEDDED · WEB', hero_before:'Mengubah idea menjadi', hero_accent:'sesuatu yang berguna.', tag_firmware:'firmware', tag_audio:'audio', tag_web:'antara muka web', flow_idea:'IDEA', flow_prototype:'PROTOTAIP', flow_build:'BINA',
     hero_lede:'Saya membina projek IoT dan embedded daripada firmware hingga antara muka untuk pengguna.',
     hero_cta:'Lihat projek', github_profile:'Profil GitHub', hero_status:'Sedang membina sesuatu yang baharu', hero_location:'Berpangkalan di Indonesia', scroll_hint:'Tatal untuk meneroka',
     work_kicker:'KARYA PILIHAN', work_title:'Projek yang sedang saya bina.', project_count:'PROJEK', audio_type:'AUDIO · EMBEDDED', wireless_receiver:'PENERIMA AUDIO TANPA WAYAR', ready_to_play:'SEDIA DIMAINKAN', sync_preview:'PRATONTON PENYELARASAN',
     audio_desc:'Penerima audio Bluetooth ESP32 dengan A2DP, equalizer 9 jalur dan output DAC I2S.',
     open_repo:'Buka repositori', lyrics_type:'IOT · PAPARAN', lyrics_desc:'Lirik karaoke untuk LCD 16×2 dengan papan pemuka Wi-Fi dan kawalan penyegerakan.',
+    pico_type:'FIRMWARE · NAVIGASI', pico_desc:'Mod navigasi embedded dengan peta vektor, paparan TFT/OLED dan sambungan USB serial daripada aplikasi Android.', offline_maps:'Peta luar talian', try_demo:'Cuba demo interaktif',
+    independent_type:'ANDROID · NAVIGASI', independent_desc:'Aplikasi navigasi Android yang menghantar arahan belokan, lokasi dan pemberitahuan ke SurroundPico melalui USB.', notification_bridge:'Pemberitahuan', see_simulation:'Lihat simulasi',
+    demo_kicker:'CUBA SEKARANG · SIMULASI', demo_title:'Rasai pengalaman navigasi.', demo_badge:'SIMULASI INTERAKTIF', demo_intro:'Tukar arah, laraskan kelajuan atau hantar pemberitahuan untuk melihat cara panduan dipaparkan. Ini simulasi web, bukan sambungan langsung ke perkakasan.',
+    tft_caption:'TFT · PETA LALUAN', oled_caption:'OLED · PANDUAN', oled_connected:'BERSAMBUNG', choose_turn:'Pilih arahan belokan', turn_left:'Belok kiri', turn_right:'Belok kanan', turn_straight:'Teruskan lurus', turn_arrive:'Tiba di destinasi',
+    speed_label:'Kelajuan simulasi', notification_label:'Cuba pemberitahuan', notification_placeholder:'Contoh: Mesej baharu daripada Alex', send_notification:'Hantar ke OLED', demo_status:'USB serial bersambung (simulasi)', demo_road_name:'Jalan Pahlawan', demo_devices:'Simulasi paparan navigasi', map_label:'Peta laluan simulasi',
     project_note:'Projek akan ditambah apabila eksperimen baharu sedia dikongsi.', about_kicker:'TENTANG SAYA',
     about_title:'Menghubungkan perkakasan dan perisian.',
     about_text:'Fokus saya ialah sistem embedded, peranti ESP32 dan pengalaman digital yang mudah digunakan. Saya belajar dengan membina, menguji dan menambah baik setiap projek.',
@@ -59,13 +74,18 @@ const translations = {
   cs: {
     page_title:'Adaptive Horizon 5.1 — Embedded a digitální projekty', page_description:'Portfolio Adaptive Horizon 5.1 — projekty ESP32, embedded, audio a web.',
     nav_label:'Hlavní navigace', brand_home:'Domů — Adaptive Horizon', language_label:'Vyberte jazyk', language_indonesian:'Indonéština', language_english:'Angličtina', language_malay:'Malajština', language_czech:'Čeština', language_russian:'Ruština', share_label:'Sdílet web', hero_art_label:'Ilustrace digitální desky plošných spojů', social_label:'Sociální sítě', back_top:'Zpět nahoru',
-    skip:'Přejít k obsahu', nav_work:'Projekty', nav_about:'O mně', nav_connect:'Kontakt',
+    skip:'Přejít k obsahu', nav_work:'Projekty', nav_demo:'Ukázka', nav_about:'O mně', nav_connect:'Kontakt',
     hero_kicker:'ESP32 · EMBEDDED · WEB', hero_before:'Měním nápady v', hero_accent:'věci, které fungují.', tag_firmware:'firmware', tag_audio:'audio', tag_web:'webové rozhraní', flow_idea:'NÁPAD', flow_prototype:'PROTOTYP', flow_build:'SESTAVIT',
     hero_lede:'Vytvářím IoT a embedded projekty — od firmwaru až po rozhraní pro uživatele.',
     hero_cta:'Prohlédnout projekty', github_profile:'Profil na GitHubu', hero_status:'Pracuji na něčem novém', hero_location:'Působím v Indonésii', scroll_hint:'Posuňte stránku níže',
     work_kicker:'VYBRANÉ PROJEKTY', work_title:'Na čem právě pracuji.', project_count:'PROJEKTY', audio_type:'AUDIO · EMBEDDED', wireless_receiver:'BEZDRÁTOVÝ AUDIO PŘIJÍMAČ', ready_to_play:'PŘIPRAVENO K PŘEHRÁVÁNÍ', sync_preview:'NÁHLED SYNCHRONIZACE',
     audio_desc:'Bluetooth audio přijímač s ESP32, A2DP, 9pásmovým ekvalizérem a výstupem I2S DAC.',
     open_repo:'Otevřít repozitář', lyrics_type:'IOT · DISPLEJ', lyrics_desc:'Karaoke texty pro LCD 16×2 s Wi-Fi dashboardem a ovládáním synchronizace.',
+    pico_type:'FIRMWARE · NAVIGACE', pico_desc:'Vestavěný navigační režim s vektorovou mapou, displeji TFT/OLED a USB sériovým spojením s aplikací pro Android.', offline_maps:'Offline mapy', try_demo:'Vyzkoušet interaktivní ukázku',
+    independent_type:'ANDROID · NAVIGACE', independent_desc:'Navigační aplikace pro Android odesílá pokyny, polohu a oznámení do zařízení SurroundPico přes USB.', notification_bridge:'Oznámení', see_simulation:'Zobrazit simulaci',
+    demo_kicker:'VYZKOUŠEJTE · SIMULACE', demo_title:'Vyzkoušejte navigaci.', demo_badge:'INTERAKTIVNÍ SIMULACE', demo_intro:'Změňte odbočení, rychlost nebo odešlete oznámení a podívejte se, jak se pokyny zobrazí. Jde o webovou simulaci, nikoli živé připojení k hardwaru.',
+    tft_caption:'TFT · MAPA TRASY', oled_caption:'OLED · POKYNY', oled_connected:'PŘIPOJENO', choose_turn:'Vyberte pokyn k odbočení', turn_left:'Odbočit vlevo', turn_right:'Odbočit vpravo', turn_straight:'Pokračovat rovně', turn_arrive:'Cíl dosažen',
+    speed_label:'Simulovaná rychlost', notification_label:'Vyzkoušet oznámení', notification_placeholder:'Například: Nová zpráva od Alexe', send_notification:'Odeslat na OLED', demo_status:'USB sériové připojení (simulované)', demo_road_name:'Ulice Pahlawan', demo_devices:'Simulace navigačního displeje', map_label:'Simulovaná mapa trasy',
     project_note:'Další projekty přidám, až budou nové experimenty připravené ke sdílení.', about_kicker:'O MNĚ',
     about_title:'Propojuji hardware a software.',
     about_text:'Zaměřuji se na embedded systémy, zařízení ESP32 a digitální prostředí, které se snadno používá. Učím se tvorbou, testováním a vylepšováním projektů.',
@@ -78,13 +98,18 @@ const translations = {
   ru: {
     page_title:'Adaptive Horizon 5.1 — Встраиваемые и цифровые проекты', page_description:'Портфолио Adaptive Horizon 5.1 — проекты на ESP32, встроенные системы, аудио и веб.',
     nav_label:'Основная навигация', brand_home:'На главную — Adaptive Horizon', language_label:'Выбрать язык', language_indonesian:'Индонезийский', language_english:'Английский', language_malay:'Малайский', language_czech:'Чешский', language_russian:'Русский', share_label:'Поделиться сайтом', hero_art_label:'Иллюстрация цифровой печатной платы', social_label:'Социальные сети', back_top:'Наверх',
-    skip:'Перейти к содержимому', nav_work:'Проекты', nav_about:'Обо мне', nav_connect:'Контакты',
+    skip:'Перейти к содержимому', nav_work:'Проекты', nav_demo:'Демо', nav_about:'Обо мне', nav_connect:'Контакты',
     hero_kicker:'ESP32 · EMBEDDED · WEB', hero_before:'Превращаю идеи в', hero_accent:'то, что работает.', tag_firmware:'прошивка', tag_audio:'аудио', tag_web:'веб-интерфейс', flow_idea:'ИДЕЯ', flow_prototype:'ПРОТОТИП', flow_build:'СБОРКА',
     hero_lede:'Создаю проекты в области IoT и встроенных систем — от прошивки до удобного интерфейса.',
     hero_cta:'Смотреть проекты', github_profile:'Профиль на GitHub', hero_status:'Работаю над новым проектом', hero_location:'В Индонезии', scroll_hint:'Листайте вниз',
     work_kicker:'ИЗБРАННЫЕ ПРОЕКТЫ', work_title:'Проекты, над которыми я работаю.', project_count:'ПРОЕКТА', audio_type:'АУДИО · ВСТРОЕННЫЕ СИСТЕМЫ', wireless_receiver:'БЕСПРОВОДНОЙ АУДИОПРИЁМНИК', ready_to_play:'ГОТОВО К ВОСПРОИЗВЕДЕНИЮ', sync_preview:'ПРЕДПРОСМОТР СИНХРОНИЗАЦИИ',
     audio_desc:'Bluetooth-аудиоприёмник на ESP32 с A2DP, 9-полосным эквалайзером и выходом I2S DAC.',
     open_repo:'Открыть репозиторий', lyrics_type:'IOT · ДИСПЛЕЙ', lyrics_desc:'Караоке-тексты для LCD 16×2 с панелью управления по Wi-Fi и настройками синхронизации.',
+    pico_type:'ПРОШИВКА · НАВИГАЦИЯ', pico_desc:'Встроенный режим навигации с векторной картой, дисплеями TFT/OLED и USB-связью с приложением Android.', offline_maps:'Офлайн-карты', try_demo:'Запустить интерактивную демоверсию',
+    independent_type:'ANDROID · НАВИГАЦИЯ', independent_desc:'Приложение Android передаёт подсказки, местоположение и уведомления на SurroundPico через USB.', notification_bridge:'Уведомления', see_simulation:'Посмотреть симуляцию',
+    demo_kicker:'ПОПРОБУЙТЕ · СИМУЛЯЦИЯ', demo_title:'Оцените навигацию.', demo_badge:'ИНТЕРАКТИВНАЯ СИМУЛЯЦИЯ', demo_intro:'Выберите поворот, измените скорость или отправьте уведомление, чтобы увидеть подсказки на дисплеях. Это веб-симуляция, а не подключение к устройству.',
+    tft_caption:'TFT · МАРШРУТ', oled_caption:'OLED · ПОДСКАЗКА', oled_connected:'ПОДКЛЮЧЕНО', choose_turn:'Выберите указание поворота', turn_left:'Повернуть налево', turn_right:'Повернуть направо', turn_straight:'Ехать прямо', turn_arrive:'Вы прибыли',
+    speed_label:'Скорость симуляции', notification_label:'Проверить уведомление', notification_placeholder:'Например: Новое сообщение от Алекса', send_notification:'Отправить на OLED', demo_status:'USB-подключение (симуляция)', demo_road_name:'Улица Пахлаван', demo_devices:'Симуляция навигационных дисплеев', map_label:'Симуляция карты маршрута',
     project_note:'Добавлю проекты, когда новые эксперименты будут готовы к публикации.', about_kicker:'ОБО МНЕ',
     about_title:'Соединяю аппаратную и программную части.',
     about_text:'Я работаю со встроенными системами, устройствами ESP32 и удобными цифровыми интерфейсами. Учусь, создавая, тестируя и улучшая каждый проект.',
@@ -132,6 +157,10 @@ function applyLanguage(language, { animate = false, remember = false } = {}) {
     document.querySelectorAll('[data-i18n-title]').forEach((element) => {
       const value = translations[selected][element.dataset.i18nTitle];
       if (value) element.title = value;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      const value = translations[selected][element.dataset.i18nPlaceholder];
+      if (value) element.setAttribute('placeholder', value);
     });
     document.title = translations[selected].page_title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', translations[selected].page_description);
@@ -254,6 +283,64 @@ document.getElementById('share-btn').addEventListener('click', async () => {
 document.getElementById('year').textContent = new Date().getFullYear();
 applyTheme(storageGet('ah51-theme') || 'dark');
 applyLanguage(getInitialLanguage());
+
+const maneuverSelect = document.getElementById('demo-maneuver');
+const speedRange = document.getElementById('demo-speed-range');
+const speedOutput = document.getElementById('demo-speed-output');
+const tftSpeed = document.getElementById('demo-speed');
+const oledSpeed = document.getElementById('oled-speed');
+const oledTurnIcon = document.getElementById('oled-turn-icon');
+const oledDistance = document.getElementById('oled-distance');
+const tftDistance = document.querySelector('.tft-distance');
+const routeLine = document.querySelector('.map-route');
+const miniTurnIcon = document.querySelector('.mini-turn-arrow');
+const notificationInput = document.getElementById('demo-notification-input');
+const oledNotification = document.getElementById('oled-notification');
+let notificationTimer;
+
+if (maneuverSelect && speedRange && routeLine) {
+  const turns = {
+    left: { icon: '↰', distance: 250, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L118 137 L170 137 L170 108' },
+    right: { icon: '↱', distance: 400, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L118 137 Q138 137 138 117 L138 98' },
+    straight: { icon: '↑', distance: 800, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L96 90' },
+    arrive: { icon: '✓', distance: 40, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L118 137' }
+  };
+  const updateManeuver = () => {
+    const turn = turns[maneuverSelect.value] || turns.left;
+    routeLine.setAttribute('d', turn.path);
+    oledTurnIcon.textContent = turn.icon;
+    miniTurnIcon.textContent = turn.icon;
+    oledDistance.firstChild.textContent = `${turn.distance} `;
+    tftDistance.textContent = `${turn.distance} m`;
+  };
+  const updateSpeed = () => {
+    const speed = speedRange.value;
+    tftSpeed.textContent = speed;
+    oledSpeed.textContent = speed;
+    speedOutput.textContent = `${speed} km/h`;
+  };
+  maneuverSelect.addEventListener('change', updateManeuver);
+  speedRange.addEventListener('input', updateSpeed);
+  document.getElementById('demo-notification-button').addEventListener('click', () => {
+    const message = notificationInput.value.trim();
+    if (!message) {
+      notificationInput.focus();
+      return;
+    }
+    oledNotification.textContent = message;
+    oledNotification.hidden = false;
+    clearTimeout(notificationTimer);
+    notificationTimer = window.setTimeout(() => {
+      oledNotification.hidden = true;
+    }, 5000);
+    notificationInput.value = '';
+  });
+  notificationInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') document.getElementById('demo-notification-button').click();
+  });
+  updateManeuver();
+  updateSpeed();
+}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

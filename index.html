@@ -47,6 +47,7 @@
       </button>
       <div class="nav-links" id="site-nav">
         <a href="#work" data-i18n="nav_work">Proyek</a>
+        <a href="#nav-demo" data-i18n="nav_demo">Demo</a>
         <a href="#about" data-i18n="nav_about">Tentang</a>
         <a href="#connect" data-i18n="nav_connect">Kontak</a>
       </div>
@@ -90,7 +91,7 @@
     </section>
 
     <section class="work-section section" id="work" aria-labelledby="work-title">
-      <div class="section-heading" data-reveal="rise"><div><p class="eyebrow section-eyebrow" data-i18n="work_kicker">KARYA PILIHAN</p><h2 id="work-title" data-i18n="work_title">Proyek yang sedang saya bangun.</h2></div><span class="section-count">02 <i data-i18n="project_count">PROYEK</i></span></div>
+      <div class="section-heading" data-reveal="rise"><div><p class="eyebrow section-eyebrow" data-i18n="work_kicker">KARYA PILIHAN</p><h2 id="work-title" data-i18n="work_title">Proyek yang sedang saya bangun.</h2></div><span class="section-count">04 <i data-i18n="project_count">PROYEK</i></span></div>
       <div class="project-grid">
         <article class="project-card audio-project" data-reveal="rise">
           <div class="project-visual audio-visual" aria-hidden="true"><div class="visual-topline"><span>HORIZON / AUDIO</span><span>ESP32 · A2DP</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-footer"><span data-i18n="wireless_receiver">PENERIMA AUDIO NIRKABEL</span><span class="visual-live"><i></i> <span data-i18n="ready_to_play">SIAP DIPUTAR</span></span></div><div class="visual-glow"></div></div>
@@ -101,8 +102,58 @@
           <div class="project-visual lcd-visual" aria-hidden="true"><div class="lcd-window"><span>ADAPTIVE HORIZON / LCD 1602</span><div class="lcd-display"><b>♪ BetterLyrics</b><b>ESP32 · I2C 0x27</b></div><div class="lcd-status"><i></i> <span data-i18n="sync_preview">PRATINJAU SINKRONISASI</span></div></div><span class="lcd-pin pin-left"></span><span class="lcd-pin pin-right"></span></div>
           <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="lyrics_type">IOT · DISPLAY</span><span class="project-number">02</span></div><h3>BetterLyrics <span>ESP32</span></h3><p data-i18n="lyrics_desc">Tampilan lirik karaoke untuk LCD 16×2 dengan dashboard Wi-Fi dan kontrol sinkronisasi.</p><div class="project-tags"><span>ESP32</span><span>LCD 16×2</span><span>Wi-Fi</span><span data-i18n="tag_web">Web UI</span></div><a class="project-link" href="https://github.com/adaptivehorizon51/A.H51-esp32" target="_blank" rel="noopener noreferrer"><span data-i18n="open_repo">Buka repositori</span><span aria-hidden="true">↗</span></a></div>
         </article>
+        <article class="project-card nav-project" data-reveal="rise" data-reveal-delay="140">
+          <div class="project-visual nav-visual" aria-hidden="true">
+            <div class="visual-topline"><span>SURROUNDPICO / NAV</span><span>RP2040 · USB CDC</span></div>
+            <div class="nav-visual-map"><i class="nav-road nav-road-a"></i><i class="nav-road nav-road-b"></i><i class="nav-route"></i><b class="nav-pin">▲</b><span class="nav-map-label">Jl. Pahlawan</span></div>
+            <div class="visual-footer"><span>ST7735 · OLED · OFFLINE MAP</span><span class="visual-live"><i></i> NAV MODE</span></div>
+          </div>
+          <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="pico_type">FIRMWARE · NAVIGASI</span><span class="project-number">03</span></div><h3>SurroundPico <span>Navigator</span></h3><p data-i18n="pico_desc">Mode navigasi embedded dengan peta vektor, layar TFT/OLED, dan komunikasi USB serial dari aplikasi Android.</p><div class="project-tags"><span>RP2040</span><span>USB CDC</span><span>ST7735 + OLED</span><span data-i18n="offline_maps">Peta offline</span></div><a class="project-link" href="#nav-demo"><span data-i18n="try_demo">Coba demo interaktif</span><span aria-hidden="true">↓</span></a></div>
+        </article>
+        <article class="project-card phone-project" data-reveal="rise" data-reveal-delay="190">
+          <div class="project-visual phone-visual" aria-hidden="true"><div class="phone-preview"><div class="phone-speaker"></div><span>INDEPENDENT NAV</span><b>Turn left</b><small>in 250 m · USB connected</small><div class="phone-route-line"><i></i><i></i><i></i></div></div><div class="phone-orbit phone-orbit-one"></div><div class="phone-orbit phone-orbit-two"></div><div class="visual-footer"><span>ANDROID · USB BRIDGE</span><span class="visual-live"><i></i> LINKED</span></div></div>
+          <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="independent_type">ANDROID · NAVIGASI</span><span class="project-number">04</span></div><h3>IndependentNav <span>Android</span></h3><p data-i18n="independent_desc">Aplikasi navigasi Android yang meneruskan petunjuk belokan, lokasi, dan notifikasi ke perangkat SurroundPico melalui USB.</p><div class="project-tags"><span>Android</span><span>Kotlin</span><span>USB Serial</span><span data-i18n="notification_bridge">Notifikasi</span></div><a class="project-link" href="#nav-demo"><span data-i18n="see_simulation">Lihat simulasi</span><span aria-hidden="true">↓</span></a></div>
+        </article>
       </div>
       <p class="project-note" data-reveal="fade"><span>↗</span> <span data-i18n="project_note">Daftar proyek akan bertambah seiring eksperimen baru siap dibagikan.</span></p>
+    </section>
+
+    <section class="nav-demo-section section" id="nav-demo" aria-labelledby="nav-demo-title">
+      <div class="section-heading" data-reveal="rise"><div><p class="eyebrow section-eyebrow" data-i18n="demo_kicker">COBA LANGSUNG · SIMULASI</p><h2 id="nav-demo-title" data-i18n="demo_title">Rasakan navigasinya.</h2></div><span class="demo-badge"><i></i><span data-i18n="demo_badge">SIMULASI INTERAKTIF</span></span></div>
+      <p class="demo-intro" data-i18n="demo_intro">Ubah arah, kecepatan, atau kirim notifikasi untuk melihat bagaimana petunjuk tampil di layar perangkat. Ini simulasi web, bukan koneksi langsung ke hardware.</p>
+      <div class="nav-demo-shell" data-reveal="fade">
+        <div class="demo-devices" aria-label="Simulasi layar navigasi" data-i18n-aria-label="demo_devices">
+          <div class="demo-device demo-tft-device"><div class="device-caption"><span data-i18n="tft_caption">TFT · PETA RUTE</span><span>128 × 128</span></div>
+            <div class="tft-screen">
+              <div class="tft-topbar"><span class="tft-gps-dot"></span><span>GPS</span><span class="tft-mode">NAV</span><span class="tft-battery">USB</span></div>
+              <svg class="tft-map" viewBox="0 0 240 240" role="img" aria-label="Peta rute simulasi" data-i18n-aria-label="map_label">
+                <path class="map-road road-main" d="M-20 60 L74 60 Q96 60 96 82 L96 117 Q96 137 118 137 L260 137"/>
+                <path class="map-road road-secondary" d="M44 -20 L44 60 M170 -20 L170 78 Q170 98 190 98 L260 98 M-20 190 L70 190 Q96 190 96 165 L96 137 M145 260 L145 160 Q145 137 170 137"/>
+                <path class="map-route" d="M44 190 L70 190 Q96 190 96 165 L96 137 L118 137 L170 137 L170 108"/>
+                <circle class="map-turn-marker" cx="96" cy="137" r="5"/>
+              </svg>
+              <div class="tft-road-label" data-i18n="demo_road_name">Jl. Pahlawan</div><div class="tft-next-turn"><span class="mini-turn-arrow">↰</span><span class="tft-distance">250 m</span></div>
+              <div class="tft-position" aria-hidden="true"><i></i></div>
+              <div class="tft-speed"><strong id="demo-speed">32</strong><small>km/h</small></div>
+            </div>
+          </div>
+          <div class="demo-device demo-oled-device"><div class="device-caption"><span data-i18n="oled_caption">OLED · PETUNJUK</span><span>128 × 64</span></div>
+            <div class="oled-screen" aria-live="polite">
+              <div class="oled-topline"><span class="oled-link-dot"></span><span data-i18n="oled_connected">TERHUBUNG</span><span class="oled-speed"><span id="oled-speed">32</span> km/h</span></div>
+              <div class="oled-turn-icon" id="oled-turn-icon" aria-hidden="true">↰</div>
+              <div class="oled-distance" id="oled-distance">250 <small>m</small></div>
+              <div class="oled-road" id="oled-road" data-i18n="demo_road_name">Jl. Pahlawan</div>
+              <div class="oled-notification" id="oled-notification" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <div class="demo-control-group"><label for="demo-maneuver" data-i18n="choose_turn">Pilih petunjuk belokan</label><select id="demo-maneuver"><option value="left" data-i18n="turn_left">Belok kiri</option><option value="right" data-i18n="turn_right">Belok kanan</option><option value="straight" data-i18n="turn_straight">Lurus</option><option value="arrive" data-i18n="turn_arrive">Tiba di tujuan</option></select></div>
+          <div class="demo-control-group"><label for="demo-speed-range"><span data-i18n="speed_label">Kecepatan simulasi</span><output id="demo-speed-output">32 km/j</output></label><input id="demo-speed-range" type="range" min="0" max="120" value="32"></div>
+          <div class="demo-control-group"><label for="demo-notification-input" data-i18n="notification_label">Coba notifikasi</label><div class="demo-notification-controls"><input id="demo-notification-input" type="text" maxlength="48" data-i18n-placeholder="notification_placeholder" placeholder="Contoh: Pesan baru dari Rani"><button type="button" class="demo-button" id="demo-notification-button" data-i18n="send_notification">Kirim ke OLED</button></div></div>
+          <div class="demo-control-status"><span class="demo-status-dot"></span><span data-i18n="demo_status">USB serial tersambung (simulasi)</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="about-section section" id="about" aria-labelledby="about-title">
