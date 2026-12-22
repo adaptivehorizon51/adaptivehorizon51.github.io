@@ -1,7 +1,7 @@
 {
   "name": "Adaptive Horizon 5.1 · Portfolio",
   "short_name": "Adaptive Horizon",
-  "description": "Portfolio proyek IoT, embedded, audio, dan web dari Adaptive Horizon 5.1.",
+  "description": "Portofolio proyek IoT, embedded, audio, dan web dari Adaptive Horizon 5.1.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -13,9 +13,8 @@
       "src": "./profile-picture.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "categories": ["technology", "developer", "portfolio"]
 }
-
