@@ -13,7 +13,7 @@ const translations = {
     independent_type:'ANDROID · NAVIGASI', independent_desc:'Aplikasi navigasi Android yang meneruskan petunjuk belokan, lokasi, dan notifikasi ke perangkat SurroundPico melalui USB.', notification_bridge:'Notifikasi', see_simulation:'Lihat simulasi',
     demo_kicker:'COBA LANGSUNG · SIMULASI', demo_title:'Rasakan navigasinya.', demo_badge:'SIMULASI INTERAKTIF', demo_intro:'Ubah arah, kecepatan, atau kirim notifikasi untuk melihat bagaimana petunjuk tampil di layar perangkat. Ini simulasi web, bukan koneksi langsung ke hardware.',
     tft_caption:'TFT · PETA RUTE', oled_caption:'OLED · PETUNJUK', oled_connected:'TERHUBUNG', choose_turn:'Pilih petunjuk belokan', turn_left:'Belok kiri', turn_right:'Belok kanan', turn_straight:'Lurus', turn_arrive:'Tiba di tujuan',
-    speed_label:'Kecepatan simulasi', notification_label:'Coba notifikasi', notification_placeholder:'Contoh: Pesan baru dari Rani', send_notification:'Kirim ke OLED', demo_status:'USB serial tersambung (simulasi)', demo_road_name:'Jl. Pahlawan', demo_devices:'Simulasi layar navigasi', map_label:'Peta rute simulasi',
+    speed_label:'Kecepatan simulasi', speed_unit:'km/j', notification_label:'Coba notifikasi', notification_placeholder:'Contoh: Pesan baru dari Rani', send_notification:'Kirim ke OLED', demo_status:'USB serial tersambung (simulasi)', demo_road_name:'Jl. Pahlawan', demo_devices:'Simulasi layar navigasi', map_label:'Peta rute simulasi',
     project_note:'Daftar proyek akan bertambah seiring eksperimen baru siap dibagikan.', about_kicker:'TENTANG SAYA',
     about_title:'Suka menghubungkan hardware dan software.',
     about_text:'Fokus saya ada pada sistem embedded, perangkat ESP32, dan pengalaman digital yang mudah digunakan. Saya belajar dengan membuat, menguji, lalu menyempurnakan setiap proyek.',
@@ -37,7 +37,7 @@ const translations = {
     independent_type:'ANDROID · NAVIGATION', independent_desc:'An Android navigation app that sends turn guidance, location, and notifications to SurroundPico over USB.', notification_bridge:'Notifications', see_simulation:'View simulation',
     demo_kicker:'TRY IT · SIMULATION', demo_title:'Take navigation for a spin.', demo_badge:'INTERACTIVE SIMULATION', demo_intro:'Change the turn, adjust speed, or send a notification to see how guidance appears on the displays. This is a web simulation, not a live hardware connection.',
     tft_caption:'TFT · ROUTE MAP', oled_caption:'OLED · GUIDANCE', oled_connected:'CONNECTED', choose_turn:'Choose a turn instruction', turn_left:'Turn left', turn_right:'Turn right', turn_straight:'Continue straight', turn_arrive:'Arrive at destination',
-    speed_label:'Simulation speed', notification_label:'Try a notification', notification_placeholder:'Example: New message from Alex', send_notification:'Send to OLED', demo_status:'USB serial connected (simulated)', demo_road_name:'Pahlawan Street', demo_devices:'Navigation display simulation', map_label:'Simulated route map',
+    speed_label:'Simulation speed', speed_unit:'km/h', notification_label:'Try a notification', notification_placeholder:'Example: New message from Alex', send_notification:'Send to OLED', demo_status:'USB serial connected (simulated)', demo_road_name:'Pahlawan Street', demo_devices:'Navigation display simulation', map_label:'Simulated route map',
     project_note:'More projects will appear as new experiments are ready to share.', about_kicker:'ABOUT ME',
     about_title:'Bringing hardware and software together.',
     about_text:'I focus on embedded systems, ESP32 devices, and digital experiences that are straightforward to use. I learn by building, testing, and improving each project.',
@@ -61,7 +61,7 @@ const translations = {
     independent_type:'ANDROID · NAVIGASI', independent_desc:'Aplikasi navigasi Android yang menghantar arahan belokan, lokasi dan pemberitahuan ke SurroundPico melalui USB.', notification_bridge:'Pemberitahuan', see_simulation:'Lihat simulasi',
     demo_kicker:'CUBA SEKARANG · SIMULASI', demo_title:'Rasai pengalaman navigasi.', demo_badge:'SIMULASI INTERAKTIF', demo_intro:'Tukar arah, laraskan kelajuan atau hantar pemberitahuan untuk melihat cara panduan dipaparkan. Ini simulasi web, bukan sambungan langsung ke perkakasan.',
     tft_caption:'TFT · PETA LALUAN', oled_caption:'OLED · PANDUAN', oled_connected:'BERSAMBUNG', choose_turn:'Pilih arahan belokan', turn_left:'Belok kiri', turn_right:'Belok kanan', turn_straight:'Teruskan lurus', turn_arrive:'Tiba di destinasi',
-    speed_label:'Kelajuan simulasi', notification_label:'Cuba pemberitahuan', notification_placeholder:'Contoh: Mesej baharu daripada Alex', send_notification:'Hantar ke OLED', demo_status:'USB serial bersambung (simulasi)', demo_road_name:'Jalan Pahlawan', demo_devices:'Simulasi paparan navigasi', map_label:'Peta laluan simulasi',
+    speed_label:'Kelajuan simulasi', speed_unit:'km/j', notification_label:'Cuba pemberitahuan', notification_placeholder:'Contoh: Mesej baharu daripada Alex', send_notification:'Hantar ke OLED', demo_status:'USB serial bersambung (simulasi)', demo_road_name:'Jalan Pahlawan', demo_devices:'Simulasi paparan navigasi', map_label:'Peta laluan simulasi',
     project_note:'Projek akan ditambah apabila eksperimen baharu sedia dikongsi.', about_kicker:'TENTANG SAYA',
     about_title:'Menghubungkan perkakasan dan perisian.',
     about_text:'Fokus saya ialah sistem embedded, peranti ESP32 dan pengalaman digital yang mudah digunakan. Saya belajar dengan membina, menguji dan menambah baik setiap projek.',
@@ -85,7 +85,7 @@ const translations = {
     independent_type:'ANDROID · NAVIGACE', independent_desc:'Navigační aplikace pro Android odesílá pokyny, polohu a oznámení do zařízení SurroundPico přes USB.', notification_bridge:'Oznámení', see_simulation:'Zobrazit simulaci',
     demo_kicker:'VYZKOUŠEJTE · SIMULACE', demo_title:'Vyzkoušejte navigaci.', demo_badge:'INTERAKTIVNÍ SIMULACE', demo_intro:'Změňte odbočení, rychlost nebo odešlete oznámení a podívejte se, jak se pokyny zobrazí. Jde o webovou simulaci, nikoli živé připojení k hardwaru.',
     tft_caption:'TFT · MAPA TRASY', oled_caption:'OLED · POKYNY', oled_connected:'PŘIPOJENO', choose_turn:'Vyberte pokyn k odbočení', turn_left:'Odbočit vlevo', turn_right:'Odbočit vpravo', turn_straight:'Pokračovat rovně', turn_arrive:'Cíl dosažen',
-    speed_label:'Simulovaná rychlost', notification_label:'Vyzkoušet oznámení', notification_placeholder:'Například: Nová zpráva od Alexe', send_notification:'Odeslat na OLED', demo_status:'USB sériové připojení (simulované)', demo_road_name:'Ulice Pahlawan', demo_devices:'Simulace navigačního displeje', map_label:'Simulovaná mapa trasy',
+    speed_label:'Simulovaná rychlost', speed_unit:'km/h', notification_label:'Vyzkoušet oznámení', notification_placeholder:'Například: Nová zpráva od Alexe', send_notification:'Odeslat na OLED', demo_status:'USB sériové připojení (simulované)', demo_road_name:'Ulice Pahlawan', demo_devices:'Simulace navigačního displeje', map_label:'Simulovaná mapa trasy',
     project_note:'Další projekty přidám, až budou nové experimenty připravené ke sdílení.', about_kicker:'O MNĚ',
     about_title:'Propojuji hardware a software.',
     about_text:'Zaměřuji se na embedded systémy, zařízení ESP32 a digitální prostředí, které se snadno používá. Učím se tvorbou, testováním a vylepšováním projektů.',
@@ -109,7 +109,7 @@ const translations = {
     independent_type:'ANDROID · НАВИГАЦИЯ', independent_desc:'Приложение Android передаёт подсказки, местоположение и уведомления на SurroundPico через USB.', notification_bridge:'Уведомления', see_simulation:'Посмотреть симуляцию',
     demo_kicker:'ПОПРОБУЙТЕ · СИМУЛЯЦИЯ', demo_title:'Оцените навигацию.', demo_badge:'ИНТЕРАКТИВНАЯ СИМУЛЯЦИЯ', demo_intro:'Выберите поворот, измените скорость или отправьте уведомление, чтобы увидеть подсказки на дисплеях. Это веб-симуляция, а не подключение к устройству.',
     tft_caption:'TFT · МАРШРУТ', oled_caption:'OLED · ПОДСКАЗКА', oled_connected:'ПОДКЛЮЧЕНО', choose_turn:'Выберите указание поворота', turn_left:'Повернуть налево', turn_right:'Повернуть направо', turn_straight:'Ехать прямо', turn_arrive:'Вы прибыли',
-    speed_label:'Скорость симуляции', notification_label:'Проверить уведомление', notification_placeholder:'Например: Новое сообщение от Алекса', send_notification:'Отправить на OLED', demo_status:'USB-подключение (симуляция)', demo_road_name:'Улица Пахлаван', demo_devices:'Симуляция навигационных дисплеев', map_label:'Симуляция карты маршрута',
+    speed_label:'Скорость симуляции', speed_unit:'км/ч', notification_label:'Проверить уведомление', notification_placeholder:'Например: Новое сообщение от Алекса', send_notification:'Отправить на OLED', demo_status:'USB-подключение (симуляция)', demo_road_name:'Улица Пахлаван', demo_devices:'Симуляция навигационных дисплеев', map_label:'Симуляция карты маршрута',
     project_note:'Добавлю проекты, когда новые эксперименты будут готовы к публикации.', about_kicker:'ОБО МНЕ',
     about_title:'Соединяю аппаратную и программную части.',
     about_text:'Я работаю со встроенными системами, устройствами ESP32 и удобными цифровыми интерфейсами. Учусь, создавая, тестируя и улучшая каждый проект.',
@@ -126,9 +126,13 @@ const themeButton = document.getElementById('theme-toggle');
 const menuButton = document.getElementById('menu-toggle');
 const nav = document.getElementById('site-nav');
 const toast = document.getElementById('toast');
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+const hasOwn = (obj, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(obj, key);
+
 let toastTimer;
 let languageTextChangeTimer;
 let languageAnimationCleanupTimer;
+let refreshSpeedDisplay = () => {};
 
 function storageGet(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -136,52 +140,68 @@ function storageGet(key) {
 function storageSet(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ }
 }
+function storageRemove(key) {
+  try { localStorage.removeItem(key); } catch { /* Storage is optional. */ }
+}
+
+function getStrings(language = root.lang) {
+  return hasOwn(translations, language) ? translations[language] : translations.id;
+}
 
 function applyLanguage(language, { animate = false, remember = false } = {}) {
-  const selected = translations[language] ? language : 'en';
+  const selected = hasOwn(translations, language) ? language : 'en';
+  const strings = translations[selected];
+  if (remember) storageSet('ah51-language-preference', selected);
+
   const localizedText = [...document.querySelectorAll('[data-i18n]')];
   const visibleText = localizedText.filter((element) => {
     const bounds = element.getBoundingClientRect();
     return bounds.width > 0 && bounds.height > 0 && bounds.bottom >= 0 && bounds.top <= window.innerHeight;
   });
+
   const updateLanguage = () => {
     root.lang = selected;
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
-      const value = translations[selected][element.dataset.i18n];
-      if (value) element.textContent = value;
+    localizedText.forEach((element) => {
+      const key = element.dataset.i18n;
+      if (hasOwn(strings, key)) element.textContent = strings[key];
     });
     document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
-      const value = translations[selected][element.dataset.i18nAriaLabel];
-      if (value) element.setAttribute('aria-label', value);
+      const key = element.dataset.i18nAriaLabel;
+      if (hasOwn(strings, key)) element.setAttribute('aria-label', strings[key]);
     });
     document.querySelectorAll('[data-i18n-title]').forEach((element) => {
-      const value = translations[selected][element.dataset.i18nTitle];
-      if (value) element.title = value;
+      const key = element.dataset.i18nTitle;
+      if (hasOwn(strings, key)) element.title = strings[key];
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
-      const value = translations[selected][element.dataset.i18nPlaceholder];
-      if (value) element.setAttribute('placeholder', value);
+      const key = element.dataset.i18nPlaceholder;
+      if (hasOwn(strings, key)) element.setAttribute('placeholder', strings[key]);
     });
-    document.title = translations[selected].page_title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', translations[selected].page_description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', translations[selected].page_title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', translations[selected].page_description);
+    document.title = strings.page_title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', strings.page_description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', strings.page_title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', strings.page_description);
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === selected));
     });
-    if (remember) storageSet('ah51-language-preference', selected);
+    refreshSpeedDisplay();
     updateControlLabels();
   };
 
   clearTimeout(languageTextChangeTimer);
   clearTimeout(languageAnimationCleanupTimer);
   localizedText.forEach((element) => {
-    element.classList.remove('i18n-text-out', 'i18n-text-in');
+    element.classList.remove('i18n-text-out', 'i18n-text-in', 'i18n-inline-anim');
     element.style.removeProperty('--i18n-delay');
   });
 
-  if (animate && selected !== root.lang) {
-    visibleText.forEach((element) => element.classList.add('i18n-text-out'));
+  if (animate && selected !== root.lang && !prefersReducedMotion()) {
+    visibleText.forEach((element) => {
+      if (getComputedStyle(element).display === 'inline' && element.getClientRects().length === 1) {
+        element.classList.add('i18n-inline-anim');
+      }
+      element.classList.add('i18n-text-out');
+    });
     languageTextChangeTimer = window.setTimeout(() => {
       updateLanguage();
       visibleText.forEach((element, index) => {
@@ -192,7 +212,7 @@ function applyLanguage(language, { animate = false, remember = false } = {}) {
       languageTextChangeTimer = null;
       languageAnimationCleanupTimer = window.setTimeout(() => {
         visibleText.forEach((element) => {
-          element.classList.remove('i18n-text-out', 'i18n-text-in');
+          element.classList.remove('i18n-text-out', 'i18n-text-in', 'i18n-inline-anim');
           element.style.removeProperty('--i18n-delay');
         });
         languageAnimationCleanupTimer = null;
@@ -209,80 +229,98 @@ function detectDeviceLanguage() {
     : [navigator.language || 'en'];
   for (const preferredLanguage of preferredLanguages) {
     const baseLanguage = String(preferredLanguage).trim().toLowerCase().replace('_', '-').split('-')[0];
-    if (translations[baseLanguage]) return baseLanguage;
+    if (hasOwn(translations, baseLanguage)) return baseLanguage;
   }
   return 'en';
 }
 
 function getInitialLanguage() {
   const savedPreference = storageGet('ah51-language-preference');
-  if (translations[savedPreference]) return savedPreference;
+  if (hasOwn(translations, savedPreference)) return savedPreference;
 
-  // Older versions saved the initial Indonesian default as if it were a manual choice.
+  // Legacy key stored the old Indonesian default automatically, so only non-'id' values can be migrated safely.
   const legacyPreference = storageGet('ah51-language');
-  if (legacyPreference && legacyPreference !== 'id' && translations[legacyPreference]) {
-    storageSet('ah51-language-preference', legacyPreference);
-    return legacyPreference;
+  if (legacyPreference) {
+    storageRemove('ah51-language');
+    if (legacyPreference !== 'id' && hasOwn(translations, legacyPreference)) {
+      storageSet('ah51-language-preference', legacyPreference);
+      return legacyPreference;
+    }
   }
   return detectDeviceLanguage();
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, { remember = false } = {}) {
   const selected = theme === 'light' ? 'light' : 'dark';
   root.dataset.theme = selected;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', selected === 'dark' ? '#101713' : '#f4f5ef');
-  storageSet('ah51-theme', selected);
+  if (remember) storageSet('ah51-theme', selected);
   updateControlLabels();
 }
 
 function updateControlLabels() {
-  const language = root.lang || 'id';
-  const strings = translations[language] || translations.id;
-  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  themeButton.setAttribute('aria-label', strings[nextTheme === 'light' ? 'theme_light' : 'theme_dark']);
-  themeButton.title = themeButton.getAttribute('aria-label');
-  const menuIsOpen = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-label', strings[menuIsOpen ? 'menu_close' : 'menu_open']);
+  const strings = getStrings();
+  if (themeButton) {
+    const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const label = strings[nextTheme === 'light' ? 'theme_light' : 'theme_dark'];
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+  }
+  if (menuButton) {
+    const menuIsOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-label', strings[menuIsOpen ? 'menu_close' : 'menu_open']);
+  }
 }
 
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
+  toastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2600);
 }
 
 document.querySelectorAll('[data-lang]').forEach((button) => {
   button.addEventListener('click', () => applyLanguage(button.dataset.lang, { animate: true, remember: true }));
 });
-themeButton.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-menuButton.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-  updateControlLabels();
-});
-nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  menuButton.setAttribute('aria-expanded', 'false');
-  nav.classList.remove('open');
-  updateControlLabels();
-}));
-document.getElementById('share-btn').addEventListener('click', async () => {
-  const strings = translations[root.lang] || translations.id;
+themeButton?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', { remember: true }));
+if (menuButton && nav) {
+  menuButton.addEventListener('click', () => {
+    const open = menuButton.getAttribute('aria-expanded') !== 'true';
+    menuButton.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    updateControlLabels();
+  });
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    menuButton.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('open');
+    updateControlLabels();
+  }));
+}
+document.getElementById('share-btn')?.addEventListener('click', async () => {
+  const strings = getStrings();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url: location.href });
+      return;
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+    }
+  }
   try {
-    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
-    else if (navigator.clipboard?.writeText) {
+    if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(location.href);
       showToast(strings.share_done);
-    } else throw new Error('Share unavailable');
-  } catch (error) {
-    if (error?.name !== 'AbortError') showToast(strings.share_error);
+      return;
+    }
+  } catch {
+    // Fall through to error toast.
   }
+  showToast(strings.share_error);
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
-applyTheme(storageGet('ah51-theme') || 'dark');
-applyLanguage(getInitialLanguage());
+const yearElement = document.getElementById('year');
+if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
 const maneuverSelect = document.getElementById('demo-maneuver');
 const speedRange = document.getElementById('demo-speed-range');
@@ -290,38 +328,82 @@ const speedOutput = document.getElementById('demo-speed-output');
 const tftSpeed = document.getElementById('demo-speed');
 const oledSpeed = document.getElementById('oled-speed');
 const oledTurnIcon = document.getElementById('oled-turn-icon');
-const oledDistance = document.getElementById('oled-distance');
+const oledDistanceValue = document.getElementById('oled-distance-value');
 const tftDistance = document.querySelector('.tft-distance');
 const routeLine = document.querySelector('.map-route');
+const turnMarker = document.querySelector('.map-turn-marker');
 const miniTurnIcon = document.querySelector('.mini-turn-arrow');
 const notificationInput = document.getElementById('demo-notification-input');
+const notificationButton = document.getElementById('demo-notification-button');
 const oledNotification = document.getElementById('oled-notification');
 let notificationTimer;
 
-if (maneuverSelect && speedRange && routeLine) {
+if (
+  maneuverSelect &&
+  speedRange &&
+  speedOutput &&
+  tftSpeed &&
+  oledSpeed &&
+  oledTurnIcon &&
+  oledDistanceValue &&
+  tftDistance &&
+  routeLine &&
+  turnMarker &&
+  miniTurnIcon &&
+  notificationInput &&
+  notificationButton &&
+  oledNotification
+) {
   const turns = {
-    left: { icon: '↰', distance: 250, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L118 137 L170 137 L170 108' },
-    right: { icon: '↱', distance: 400, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L118 137 Q138 137 138 117 L138 98' },
-    straight: { icon: '↑', distance: 800, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L96 90' },
-    arrive: { icon: '✓', distance: 40, path: 'M44 190 L70 190 Q96 190 96 165 L96 137 L118 137' }
+    left: {
+      icon: '↰',
+      distance: 250,
+      path: 'M 96 196 L 96 157 Q 96 137 76 137 L 28 137',
+      marker: { cx: 96, cy: 137, arrive: false }
+    },
+    right: {
+      icon: '↱',
+      distance: 400,
+      path: 'M 96 196 L 96 157 Q 96 137 116 137 L 212 137',
+      marker: { cx: 96, cy: 137, arrive: false }
+    },
+    straight: {
+      icon: '↑',
+      distance: 800,
+      path: 'M 96 196 L 96 157 Q 96 137 96 117 L 96 60',
+      marker: { cx: 96, cy: 60, arrive: false }
+    },
+    arrive: {
+      icon: '✓',
+      distance: 40,
+      path: 'M 96 196 L 96 157 Q 96 137 96 129 L 96 122',
+      marker: { cx: 96, cy: 122, arrive: true }
+    }
   };
   const updateManeuver = () => {
-    const turn = turns[maneuverSelect.value] || turns.left;
+    const turn = hasOwn(turns, maneuverSelect.value) ? turns[maneuverSelect.value] : turns.left;
     routeLine.setAttribute('d', turn.path);
+    if (window.CSS?.supports?.('d', `path("${turn.path}")`)) {
+      routeLine.style.d = `path("${turn.path}")`;
+    }
+    turnMarker.setAttribute('cx', String(turn.marker.cx));
+    turnMarker.setAttribute('cy', String(turn.marker.cy));
+    turnMarker.classList.toggle('is-arrive', turn.marker.arrive);
     oledTurnIcon.textContent = turn.icon;
     miniTurnIcon.textContent = turn.icon;
-    oledDistance.firstChild.textContent = `${turn.distance} `;
+    oledDistanceValue.textContent = String(turn.distance);
     tftDistance.textContent = `${turn.distance} m`;
   };
-  const updateSpeed = () => {
+  refreshSpeedDisplay = () => {
     const speed = speedRange.value;
+    const strings = getStrings();
     tftSpeed.textContent = speed;
     oledSpeed.textContent = speed;
-    speedOutput.textContent = `${speed} km/h`;
+    speedOutput.textContent = `${speed} ${strings.speed_unit}`;
   };
   maneuverSelect.addEventListener('change', updateManeuver);
-  speedRange.addEventListener('input', updateSpeed);
-  document.getElementById('demo-notification-button').addEventListener('click', () => {
+  speedRange.addEventListener('input', refreshSpeedDisplay);
+  notificationButton.addEventListener('click', () => {
     const message = notificationInput.value.trim();
     if (!message) {
       notificationInput.focus();
@@ -332,24 +414,34 @@ if (maneuverSelect && speedRange && routeLine) {
     clearTimeout(notificationTimer);
     notificationTimer = window.setTimeout(() => {
       oledNotification.hidden = true;
+      oledNotification.textContent = '';
     }, 5000);
     notificationInput.value = '';
   });
   notificationInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') document.getElementById('demo-notification-button').click();
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      notificationButton.click();
+    }
   });
   updateManeuver();
-  updateSpeed();
 }
 
+applyTheme(storageGet('ah51-theme') || 'dark');
+applyLanguage(getInitialLanguage());
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.warn('Service worker registration failed:', error);
+    });
+  });
 }
 
 const revealItems = [...document.querySelectorAll('[data-reveal]')];
 let revealObserver = null;
 
-if (revealItems.length && 'IntersectionObserver' in window) {
+if (revealItems.length && 'IntersectionObserver' in window && !prefersReducedMotion()) {
   revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -369,4 +461,3 @@ if (revealObserver) {
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
-
