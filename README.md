@@ -30,4 +30,6 @@ Saat mengubah aset, perbarui nama cache di `sw.js` agar versi baru dapat digunak
 
 Navigasi, filter proyek, dan slider kecepatan menggunakan modul [Liquid Glass for the Web](https://github.com/gentpan/liquidglass). Modul sumber disertakan di `vendor/liquidglass/` bersama lisensi MIT dan atribusi ikon Lucide.
 
+Seluruh header memakai pembiasan backdrop pada Chrome dan Edge, dengan pantulan yang mengikuti penunjuk. Browser lain menggunakan blur kaca sebagai fallback. Teks dan logo berada di atas lapisan kaca agar tetap tajam.
+
 Pembiasan atas konten halaman bebas bergantung pada mesin browser. Chrome dan Edge mendukung pembiasan backdrop. Safari dan Firefox memakai blur untuk backdrop tanpa gambar yang ditandai, sementara lensa atas konten dan kontrol tetap memakai filter SVG. Lihat [dokumentasi kompatibilitas](https://liquidglass.dev/docs/#browser-support).

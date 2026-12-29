@@ -1,10 +1,11 @@
-const CACHE_NAME = 'ah51-portfolio-v17';
+const CACHE_NAME = 'ah51-portfolio-v18';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './glass.css',
   './glass-optics.css',
+  './header-glass.js',
   './vendor/liquidglass/components.js',
   './vendor/liquidglass/liquid-glass.js',
   './script.js',
