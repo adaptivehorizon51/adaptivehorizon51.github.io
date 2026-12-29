@@ -129,10 +129,6 @@ const interfaceLabels = {
   ru: { filter_label: 'Фильтр проектов', filter_all: 'Все', filter_audio: 'Аудио', filter_display: 'Дисплеи', filter_navigation: 'Навигация', demo_reset: 'Сбросить симуляцию' }
 };
 Object.entries(interfaceLabels).forEach(([language, labels]) => Object.assign(translations[language], labels));
-Object.entries({
-  id: 'Geser lensa', en: 'Move the lens', ms: 'Gerakkan kanta',
-  cs: 'Posuňte čočku', ru: 'Переместите линзу'
-}).forEach(([language, label]) => { translations[language].lens_hint = label; });
 
 const root = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');

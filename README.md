@@ -28,6 +28,6 @@ Saat mengubah aset, perbarui nama cache di `sw.js` agar versi baru dapat digunak
 
 ## Pembiasan LiquidGlass
 
-Navigasi, filter proyek, slider kecepatan, dan lensa ilustrasi menggunakan modul [Liquid Glass for the Web](https://github.com/gentpan/liquidglass). Lensa dapat digerakkan pada ilustrasi ESP32. Modul sumber disertakan di `vendor/liquidglass/` bersama lisensi MIT dan atribusi ikon Lucide.
+Navigasi, filter proyek, dan slider kecepatan menggunakan modul [Liquid Glass for the Web](https://github.com/gentpan/liquidglass). Modul sumber disertakan di `vendor/liquidglass/` bersama lisensi MIT dan atribusi ikon Lucide.
 
 Pembiasan atas konten halaman bebas bergantung pada mesin browser. Chrome dan Edge mendukung pembiasan backdrop. Safari dan Firefox memakai blur untuk backdrop tanpa gambar yang ditandai, sementara lensa atas konten dan kontrol tetap memakai filter SVG. Lihat [dokumentasi kompatibilitas](https://liquidglass.dev/docs/#browser-support).

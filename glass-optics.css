@@ -24,16 +24,10 @@ html[data-theme='light'] {
   --lg-focus: #3b6910;
 }
 
-.hero-lens {
+.hero-visual {
   position: absolute;
   inset: 0;
-  display: block;
   overflow: hidden;
-  touch-action: pan-y;
-  cursor: crosshair;
-  background: #1d3023;
-}
-.hero-lens .lg-lens__content {
   display: grid;
   width: 100%;
   height: 100%;
@@ -43,9 +37,7 @@ html[data-theme='light'] {
     radial-gradient(ellipse at 15% 10%, rgba(154, 228, 181, .18), transparent 45%),
     #1d3023;
 }
-.hero-lens:not(:defined) { display: grid; place-items: center; }
-html[data-theme='light'] .hero-lens,
-html[data-theme='light'] .hero-lens .lg-lens__content {
+html[data-theme='light'] .hero-visual {
   background: radial-gradient(ellipse at 75% 75%, #d1eaa7, transparent 55%), linear-gradient(145deg, #fafff3, #deecd5);
 }
 .hero-circuit {
@@ -57,21 +49,7 @@ html[data-theme='light'] .hero-lens .lg-lens__content {
   opacity: .42;
   pointer-events: none;
 }
-.hero-lens .chip-card { z-index: 1; }
-.hero-lens .lg-lens-shadow { z-index: 3; box-shadow: 0 10px 25px rgba(0, 0, 0, .26), inset 0 1px 2px rgba(255, 255, 255, .38); }
-.lens-hint {
-  position: absolute;
-  z-index: 5;
-  bottom: 18px;
-  left: 19px;
-  padding: 5px 9px;
-  border: 1px solid var(--glass-edge);
-  border-radius: 999px;
-  background: var(--glass-fill);
-  color: var(--text);
-  font: 10px var(--mono);
-  pointer-events: none;
-}
+.hero-visual .chip-card { z-index: 1; }
 
 lg-navbar.nav-links {
   gap: 4px;
@@ -89,7 +67,13 @@ lg-navbar.nav-links > a, lg-navbar.nav-links .lg-nav__copy > span {
 }
 lg-navbar.nav-links > a::after { display: none; }
 lg-navbar.nav-links .lg-nav__copy { border-radius: 999px; }
-lg-navbar.nav-links .lg-nav__copy > span { color: var(--text); }
+/* Keep the original labels above the refracted decorative layer. */
+lg-navbar.nav-links > a { z-index: 4; }
+lg-navbar.nav-links .lg-nav__copy > span { color: transparent; text-shadow: none; }
+.nav-wrap {
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+  backdrop-filter: blur(8px) saturate(130%);
+}
 lg-navbar.nav-links .lg-lens-shadow {
   border: 1px solid var(--glass-edge);
   box-shadow: 0 4px 12px rgba(0, 0, 0, .18), inset 0 1px 2px var(--glass-shine);
@@ -141,7 +125,6 @@ lg-slider .lg-thumb { background: #e5ffc0; box-shadow: 0 2px 7px rgba(0, 0, 0, .
   lg-navbar.nav-links > a[aria-current='location'] { color: var(--accent-text); }
 }
 @media (max-width: 560px) {
-  .lens-hint { bottom: 12px; left: 12px; font-size: 8px; }
   lg-segmented.project-filters > button,
   lg-segmented.project-filters .lg-refract > span { padding: 0 9px; font-size: 12px; }
 }
