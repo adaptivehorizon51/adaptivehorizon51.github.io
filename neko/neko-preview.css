@@ -1,0 +1,49 @@
+html.is-embedded, html.is-embedded body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+html.is-embedded body {
+  display: block;
+  padding: 0;
+  background: #05080f;
+}
+html.is-embedded .topbar,
+html.is-embedded .sidebar-card,
+html.is-embedded .narrative-bar,
+html.is-embedded .stage-badge { display: none; }
+html.is-embedded .wrap,
+html.is-embedded .main-card,
+html.is-embedded .stage-wrap {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: auto;
+}
+html.is-embedded canvas#glCanvas { touch-action: pan-y; }
+.neko-error {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  padding: 20px;
+  background: #0b111e;
+  color: #e2e8f0;
+  text-align: center;
+  align-content: center;
+}
+.neko-error[hidden] { display: none; }
+html[data-render-paused="true"] *,
+html[data-render-paused="true"] *::before,
+html[data-render-paused="true"] *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

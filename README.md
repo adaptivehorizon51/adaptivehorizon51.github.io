@@ -23,6 +23,7 @@ Saat mengubah aset, perbarui nama cache di `sw.js` agar versi baru dapat digunak
 - Tema gelap dan terang dengan permukaan kaca, pilihan tema tersimpan.
 - Filter proyek berdasarkan kategori dan navigasi bagian dengan indikator progres.
 - Simulasi TFT/OLED dengan pilihan arah, kecepatan, notifikasi, dan tombol reset.
+- Pratinjau NEKO.AI 3D dengan jeda otomatis di luar layar atau saat tab tersembunyi.
 - Bahasa Indonesia, Inggris, Melayu, Ceko, dan Rusia.
 - Tata letak responsif, dukungan keyboard, dan pengurangan animasi sesuai preferensi sistem.
 
@@ -33,3 +34,9 @@ Navigasi, filter proyek, dan slider kecepatan menggunakan modul [Liquid Glass fo
 Seluruh header memakai pembiasan backdrop pada Chrome dan Edge, dengan pantulan yang mengikuti penunjuk. Browser lain menggunakan blur kaca sebagai fallback. Teks dan logo berada di atas lapisan kaca agar tetap tajam.
 
 Pembiasan atas konten halaman bebas bergantung pada mesin browser. Chrome dan Edge mendukung pembiasan backdrop. Safari dan Firefox memakai blur untuk backdrop tanpa gambar yang ditandai, sementara lensa atas konten dan kontrol tetap memakai filter SVG. Lihat [dokumentasi kompatibilitas](https://liquidglass.dev/docs/#browser-support).
+
+## Animasi NEKO.AI
+
+Pratinjau memuat simulasi hanya ketika terlihat dan diizinkan berjalan. Render WebGL berhenti saat pratinjau keluar dari layar, tab tersembunyi, atau tombol jeda ditekan. Simulasi dilanjutkan dari keadaan terakhir ketika terlihat kembali.
+
+Render dibatasi hingga 30 FPS, resolusi maksimum 1280 × 720, dan rasio piksel maksimum 1. Preferensi pengurangan gerakan menahan pemutaran sampai pengunjung memilih menjalankannya. Simulasi lengkap tersedia di [neko/index.html](neko/index.html). Three.js 0.160.0 disertakan secara lokal dengan lisensi MIT di `vendor/three/LICENSE`.

@@ -129,6 +129,14 @@ const interfaceLabels = {
   ru: { filter_label: 'Фильтр проектов', filter_all: 'Все', filter_audio: 'Аудио', filter_display: 'Дисплеи', filter_navigation: 'Навигация', demo_reset: 'Сбросить симуляцию' }
 };
 Object.entries(interfaceLabels).forEach(([language, labels]) => Object.assign(translations[language], labels));
+const nekoLabels = {
+  id: { neko_kicker:'EKSPERIMEN · WEBGL', neko_intro:'Simulasi 3D ekosistem kucing dan pemiliknya. Geser adegan untuk memutar kamera.', neko_frame_title:'Simulasi 3D NEKO.AI', neko_play:'Jalankan animasi', neko_pause:'Jeda animasi', neko_paused:'Dijeda', neko_offscreen:'Menunggu terlihat', neko_live:'Berjalan · maks. 30 FPS', neko_loading:'Memuat simulasi', neko_error:'WebGL tidak tersedia', neko_open:'Buka simulasi lengkap ↗' },
+  en: { neko_kicker:'EXPERIMENT · WEBGL', neko_intro:'A 3D simulation of cats and their owner. Drag the scene to rotate the camera.', neko_frame_title:'NEKO.AI 3D simulation', neko_play:'Play animation', neko_pause:'Pause animation', neko_paused:'Paused', neko_offscreen:'Waiting for visibility', neko_live:'Running · max. 30 FPS', neko_loading:'Loading simulation', neko_error:'WebGL unavailable', neko_open:'Open full simulation ↗' },
+  ms: { neko_kicker:'EKSPERIMEN · WEBGL', neko_intro:'Simulasi 3D ekosistem kucing dan pemiliknya. Seret adegan untuk memutar kamera.', neko_frame_title:'Simulasi 3D NEKO.AI', neko_play:'Jalankan animasi', neko_pause:'Jeda animasi', neko_paused:'Dijeda', neko_offscreen:'Menunggu paparan', neko_live:'Berjalan · maks. 30 FPS', neko_loading:'Memuatkan simulasi', neko_error:'WebGL tidak tersedia', neko_open:'Buka simulasi penuh ↗' },
+  cs: { neko_kicker:'EXPERIMENT · WEBGL', neko_intro:'3D simulace koček a jejich majitele. Tažením otočíte kameru.', neko_frame_title:'3D simulace NEKO.AI', neko_play:'Spustit animaci', neko_pause:'Pozastavit animaci', neko_paused:'Pozastaveno', neko_offscreen:'Čeká na zobrazení', neko_live:'Běží · max. 30 FPS', neko_loading:'Načítání simulace', neko_error:'WebGL není dostupné', neko_open:'Otevřít celou simulaci ↗' },
+  ru: { neko_kicker:'ЭКСПЕРИМЕНТ · WEBGL', neko_intro:'3D-симуляция кошек и их хозяина. Перетащите сцену, чтобы повернуть камеру.', neko_frame_title:'3D-симуляция NEKO.AI', neko_play:'Запустить анимацию', neko_pause:'Пауза анимации', neko_paused:'На паузе', neko_offscreen:'Ожидание видимости', neko_live:'Работает · макс. 30 FPS', neko_loading:'Загрузка симуляции', neko_error:'WebGL недоступен', neko_open:'Открыть полную симуляцию ↗' }
+};
+Object.entries(nekoLabels).forEach(([language, labels]) => Object.assign(translations[language], labels));
 
 const root = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');

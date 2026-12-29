@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ah51-portfolio-v18';
+const CACHE_NAME = 'ah51-portfolio-v19';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,8 @@ const STATIC_ASSETS = [
   './glass.css',
   './glass-optics.css',
   './header-glass.js',
+  './neko-section.js',
+  './neko-section.css',
   './vendor/liquidglass/components.js',
   './vendor/liquidglass/liquid-glass.js',
   './script.js',
@@ -63,14 +65,15 @@ self.addEventListener('fetch', (event) => {
           const response = await fetch(event.request);
           if (response.ok && response.type === 'basic') {
             const cache = await caches.open(CACHE_NAME);
-            await cache.put(INDEX_URL, response.clone());
+            const navigationKey = requestUrl.pathname === new URL(ROOT_URL).pathname || requestUrl.pathname === new URL(INDEX_URL).pathname ? INDEX_URL : requestUrl.pathname;
+            await cache.put(navigationKey, response.clone());
           }
           return response;
         } catch {
           const cache = await caches.open(CACHE_NAME);
           return (
-            (await cache.match(INDEX_URL, { ignoreSearch: true })) ||
-            (await cache.match(ROOT_URL, { ignoreSearch: true })) ||
+            (await cache.match(event.request, { ignoreSearch: true })) ||
+            ((requestUrl.pathname === new URL(ROOT_URL).pathname || requestUrl.pathname === new URL(INDEX_URL).pathname) && (await cache.match(INDEX_URL))) ||
             new Response('Offline', { status: 503, statusText: 'Service Unavailable' })
           );
         }
