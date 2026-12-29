@@ -1,10 +1,15 @@
-const CACHE_NAME = 'ah51-portfolio-v14';
+const CACHE_NAME = 'ah51-portfolio-v16';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './glass.css',
+  './glass-optics.css',
+  './vendor/liquidglass/components.js',
+  './vendor/liquidglass/liquid-glass.js',
   './script.js',
   './profile-picture.png',
+  './favicon.ico',
   './manifest.webmanifest'
 ];
 const STATIC_ASSET_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.location.href).href));

@@ -27,6 +27,8 @@
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="glass-optics.css">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -55,22 +57,23 @@
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka navigasi">
         <span></span><span></span>
       </button>
-      <div class="nav-links" id="site-nav">
+        <lg-navbar class="nav-links" id="site-nav" role="group" refraction="22" chroma="0.18" blur="1">
         <a href="#work" data-i18n="nav_work">Proyek</a>
         <a href="#nav-demo" data-i18n="nav_demo">Demo</a>
         <a href="#about" data-i18n="nav_about">Tentang</a>
         <a href="#connect" data-i18n="nav_connect">Kontak</a>
-      </div>
+      </lg-navbar>
       <div class="nav-actions">
         <div class="language-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria-label="language_label">
-          <button type="button" data-lang="id" data-i18n-aria-label="language_indonesian" aria-pressed="true">🇮🇩</button>
-          <button type="button" data-lang="en" data-i18n-aria-label="language_english" aria-pressed="false">🇬🇧</button>
-          <button type="button" data-lang="ms" data-i18n-aria-label="language_malay" aria-pressed="false">🇲🇾</button>
-          <button type="button" data-lang="cs" data-i18n-aria-label="language_czech" aria-pressed="false">🇨🇿</button>
-          <button type="button" data-lang="ru" data-i18n-aria-label="language_russian" aria-pressed="false">🇷🇺</button>
+          <button type="button" data-lang="id" data-i18n-aria-label="language_indonesian" aria-pressed="true">ID</button>
+          <button type="button" data-lang="en" data-i18n-aria-label="language_english" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ms" data-i18n-aria-label="language_malay" aria-pressed="false">MS</button>
+          <button type="button" data-lang="cs" data-i18n-aria-label="language_czech" aria-pressed="false">CS</button>
+          <button type="button" data-lang="ru" data-i18n-aria-label="language_russian" aria-pressed="false">RU</button>
         </div>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
           <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
         </button>
         <button class="icon-button share-button" id="share-btn" type="button" aria-label="Bagikan situs web" title="Bagikan situs web" data-i18n-aria-label="share_label" data-i18n-title="share_label">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
@@ -92,28 +95,44 @@
         <div class="hero-meta"><span class="availability"><span></span><span data-i18n="hero_status">Sedang membangun hal baru</span></span><span class="meta-separator"></span><span data-i18n="hero_location">Berbasis di Indonesia</span></div>
       </div>
       <div class="hero-art" aria-label="Ilustrasi papan sirkuit digital" data-i18n-aria-label="hero_art_label" role="img" data-reveal="scale">
+        <lg-lens class="hero-lens" width="146" height="146" x="75" y="52" refraction="38" chroma="0.22" blur="0" specular="0.9" specular-width="2.5">
         <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <svg class="hero-circuit" viewBox="0 0 520 395" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M0 82h82l39 39h66m-187-8h63l43 43h66M0 292h90l38-38h58M520 85h-72l-41 41h-68m181 25h-53l-44 44h-67M520 298h-89l-42-42h-50M155 0v43l36 36v39m172 277v-44l-36-36v-39"/>
+            <circle cx="187" cy="121" r="4"/><circle cx="172" cy="156" r="4"/><circle cx="186" cy="254" r="4"/>
+            <circle cx="339" cy="126" r="4"/><circle cx="356" cy="195" r="4"/><circle cx="339" cy="256" r="4"/>
+          </g>
+        </svg>
         <div class="chip-card"><div class="chip-top"><span class="chip-light"></span><span>AH / 5.1</span><span class="chip-dots">•••</span></div><div class="chip-core"><span>ESP</span><b>32</b></div><div class="chip-bottom"><span>IOT</span><span>BUILD / 2026</span></div></div>
         <span class="float-tag tag-firmware">C++ <i data-i18n="tag_firmware">firmware</i></span><span class="float-tag tag-audio">♫ <i data-i18n="tag_audio">audio</i></span><span class="float-tag tag-web">&lt;/&gt; <i data-i18n="tag_web">antarmuka web</i></span>
         <span class="art-caption"><span data-i18n="flow_idea">IDE</span> <span class="art-arrow" aria-hidden="true">→</span> <span data-i18n="flow_prototype">PROTOTIPE</span> <span class="art-arrow" aria-hidden="true">→</span> <span data-i18n="flow_build">RACIKAN</span></span>
+        <span class="lens-hint" data-i18n="lens_hint">Geser lensa</span>
+        </lg-lens>
       </div>
       <div class="hero-bottom" data-reveal="fade"><span class="scroll-hint"><span class="scroll-line"></span><span data-i18n="scroll_hint">Gulir untuk menjelajah</span></span><span class="hero-index">01 / 05</span></div>
     </section>
 
     <section class="work-section section" id="work" aria-labelledby="work-title">
-      <div class="section-heading" data-reveal="rise"><div><p class="eyebrow section-eyebrow" data-i18n="work_kicker">KARYA PILIHAN</p><h2 id="work-title" data-i18n="work_title">Proyek yang sedang saya bangun.</h2></div><span class="section-count">04 <i data-i18n="project_count">PROYEK</i></span></div>
+      <div class="section-heading" data-reveal="rise"><div><p class="eyebrow section-eyebrow" data-i18n="work_kicker">KARYA PILIHAN</p><h2 id="work-title" data-i18n="work_title">Proyek yang sedang saya bangun.</h2></div><span class="section-count" aria-live="polite"><span id="project-count">04</span> <i data-i18n="project_count">PROYEK</i></span></div>
+      <lg-segmented class="project-filters" value="all" aria-label="Filter proyek" data-i18n-aria-label="filter_label" refraction="12" chroma="0.16" specular="0.85">
+        <button type="button" value="all" data-filter="all" data-i18n="filter_all" aria-pressed="true">Semua</button>
+        <button type="button" value="audio" data-filter="audio" data-i18n="filter_audio" aria-pressed="false">Audio</button>
+        <button type="button" value="display" data-filter="display" data-i18n="filter_display" aria-pressed="false">Display</button>
+        <button type="button" value="navigation" data-filter="navigation" data-i18n="filter_navigation" aria-pressed="false">Navigasi</button>
+      </lg-segmented>
       <div class="project-grid">
-        <article class="project-card audio-project" data-reveal="rise">
+        <article class="project-card audio-project" data-category="audio" data-reveal="rise">
           <div class="project-visual audio-visual" aria-hidden="true"><div class="visual-topline"><span>HORIZON / AUDIO</span><span>ESP32 · A2DP</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-footer"><span data-i18n="wireless_receiver">PENERIMA AUDIO NIRKABEL</span><span class="visual-live"><i></i> <span data-i18n="ready_to_play">SIAP DIPUTAR</span></span></div></div>
           <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="audio_type">AUDIO · EMBEDDED</span><span class="project-number">01</span></div><h3>Horizon Audio DLMS <span>Lite</span></h3><p data-i18n="audio_desc">Penerima audio Bluetooth berbasis ESP32 dengan A2DP, equalizer 9-band, dan keluaran DAC I2S.</p><div class="project-tags"><span>ESP32</span><span>Bluetooth A2DP</span><span>PCM5102A</span><span>PlatformIO</span></div><a class="project-link" href="https://github.com/adaptivehorizon51/A.H5.1_ESP32_bluetooth_receiver" target="_blank" rel="noopener noreferrer"><span data-i18n="open_repo">Buka repositori</span><span aria-hidden="true">↗</span></a></div>
         </article>
 
-        <article class="project-card lyrics-project" data-reveal="rise" data-reveal-delay="90">
+        <article class="project-card lyrics-project" data-category="display" data-reveal="rise" data-reveal-delay="90">
           <div class="project-visual lcd-visual" aria-hidden="true"><div class="lcd-window"><span>ADAPTIVE HORIZON / LCD 1602</span><div class="lcd-display"><b>♪ BetterLyrics</b><b>ESP32 · I2C 0x27</b></div><div class="lcd-status"><i></i> <span data-i18n="sync_preview">PRATINJAU SINKRONISASI</span></div></div></div>
           <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="lyrics_type">IOT · DISPLAY</span><span class="project-number">02</span></div><h3>BetterLyrics <span>ESP32</span></h3><p data-i18n="lyrics_desc">Tampilan lirik karaoke untuk LCD 16×2 dengan dashboard Wi-Fi dan kontrol sinkronisasi.</p><div class="project-tags"><span>ESP32</span><span>LCD 16×2</span><span>Wi-Fi</span><span data-i18n="tag_web">Antarmuka web</span></div><a class="project-link" href="https://github.com/adaptivehorizon51/A.H51-esp32" target="_blank" rel="noopener noreferrer"><span data-i18n="open_repo">Buka repositori</span><span aria-hidden="true">↗</span></a></div>
         </article>
 
-        <article class="project-card nav-project" data-reveal="rise" data-reveal-delay="140">
+        <article class="project-card nav-project" data-category="navigation" data-reveal="rise" data-reveal-delay="140">
           <div class="project-visual nav-visual" aria-hidden="true">
             <div class="visual-topline"><span>SURROUNDPICO / NAV</span><span>RP2040 · USB CDC</span></div>
             <div class="nav-visual-map"><i class="nav-road nav-road-a"></i><i class="nav-road nav-road-b"></i><i class="nav-route"></i><b class="nav-pin">▲</b><span class="nav-map-label">Jl. Pahlawan</span></div>
@@ -122,7 +141,7 @@
           <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="pico_type">FIRMWARE · NAVIGASI</span><span class="project-number">03</span></div><h3>SurroundPico <span>Navigator</span></h3><p data-i18n="pico_desc">Mode navigasi embedded dengan peta vektor, layar TFT/OLED, dan komunikasi USB serial dari aplikasi Android.</p><div class="project-tags"><span>RP2040</span><span>USB CDC</span><span>ST7735 + OLED</span><span data-i18n="offline_maps">Peta offline</span></div><a class="project-link" href="#nav-demo"><span data-i18n="try_demo">Coba demo interaktif</span><span aria-hidden="true">↓</span></a><p class="project-source-note" data-i18n="source_unavailable">Kode sumber tidak tersedia untuk umum.</p></div>
         </article>
 
-        <article class="project-card phone-project" data-reveal="rise" data-reveal-delay="190">
+        <article class="project-card phone-project" data-category="navigation" data-reveal="rise" data-reveal-delay="190">
           <div class="project-visual phone-visual" aria-hidden="true"><div class="phone-preview"><div class="phone-speaker"></div><span>INDEPENDENT NAV</span><b>Turn left</b><small>in 250 m · USB connected</small><div class="phone-route-line"><i></i><i></i><i></i></div></div><div class="phone-orbit phone-orbit-one"></div><div class="phone-orbit phone-orbit-two"></div><div class="visual-footer"><span>ANDROID · USB BRIDGE</span><span class="visual-live"><i></i> LINKED</span></div></div>
           <div class="project-body"><div class="project-top"><span class="project-type" data-i18n="independent_type">ANDROID · NAVIGASI</span><span class="project-number">04</span></div><h3>IndependentNav <span>Android</span></h3><p data-i18n="independent_desc">Aplikasi navigasi Android yang meneruskan petunjuk belokan, lokasi, dan notifikasi ke perangkat SurroundPico melalui USB.</p><div class="project-tags"><span>Android</span><span>Kotlin</span><span>USB Serial</span><span data-i18n="notification_bridge">Notifikasi</span></div><a class="project-link" href="#nav-demo"><span data-i18n="see_simulation">Lihat simulasi</span><span aria-hidden="true">↓</span></a><p class="project-source-note" data-i18n="source_unavailable">Kode sumber tidak tersedia untuk umum.</p></div>
         </article>
@@ -167,6 +186,7 @@
           <div class="demo-control-group"><label for="demo-speed-range"><span data-i18n="speed_label">Kecepatan simulasi</span><output id="demo-speed-output">32 km/j</output></label><input id="demo-speed-range" type="range" min="0" max="120" value="32"></div>
           <div class="demo-control-group"><label for="demo-notification-input" data-i18n="notification_label">Coba notifikasi</label><div class="demo-notification-controls"><input id="demo-notification-input" type="text" maxlength="48" data-i18n-placeholder="notification_placeholder" placeholder="Contoh: Pesan baru dari Rani"><button type="button" class="demo-button" id="demo-notification-button" data-i18n="send_notification">Kirim ke OLED</button></div></div>
           <div class="demo-control-status"><span class="demo-status-dot"></span><span data-i18n="demo_status">USB serial tersambung (simulasi)</span></div>
+          <button type="button" class="demo-reset" id="demo-reset" data-i18n="demo_reset">Reset simulasi</button>
         </div>
       </div>
     </section>
@@ -185,5 +205,6 @@
   <footer class="site-footer"><a class="footer-brand" href="#top" aria-label="Adaptive Horizon beranda" data-i18n-aria-label="brand_home"><img src="profile-picture.png" alt="" width="30" height="30"></a><span>© <span id="year"></span> Adaptive Horizon 5.1</span><span data-i18n="footer_note">Dibuat dengan rasa ingin tahu di Indonesia.</span><a href="#top" class="back-top" aria-label="Kembali ke atas" data-i18n-aria-label="back_top">↑</a></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js" defer></script>
+  <script type="module" src="vendor/liquidglass/components.js"></script>
 </body>
 </html>

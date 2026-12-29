@@ -121,6 +121,19 @@ const translations = {
   }
 };
 
+const interfaceLabels = {
+  id: { filter_label: 'Filter proyek', filter_all: 'Semua', filter_audio: 'Audio', filter_display: 'Layar', filter_navigation: 'Navigasi', demo_reset: 'Reset simulasi' },
+  en: { filter_label: 'Filter projects', filter_all: 'All', filter_audio: 'Audio', filter_display: 'Displays', filter_navigation: 'Navigation', demo_reset: 'Reset simulation' },
+  ms: { filter_label: 'Tapis projek', filter_all: 'Semua', filter_audio: 'Audio', filter_display: 'Paparan', filter_navigation: 'Navigasi', demo_reset: 'Tetapkan semula simulasi' },
+  cs: { filter_label: 'Filtrovat projekty', filter_all: 'Vše', filter_audio: 'Audio', filter_display: 'Displeje', filter_navigation: 'Navigace', demo_reset: 'Obnovit simulaci' },
+  ru: { filter_label: 'Фильтр проектов', filter_all: 'Все', filter_audio: 'Аудио', filter_display: 'Дисплеи', filter_navigation: 'Навигация', demo_reset: 'Сбросить симуляцию' }
+};
+Object.entries(interfaceLabels).forEach(([language, labels]) => Object.assign(translations[language], labels));
+Object.entries({
+  id: 'Geser lensa', en: 'Move the lens', ms: 'Gerakkan kanta',
+  cs: 'Posuňte čočku', ru: 'Переместите линзу'
+}).forEach(([language, label]) => { translations[language].lens_hint = label; });
+
 const root = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');
 const menuButton = document.getElementById('menu-toggle');
@@ -184,6 +197,12 @@ function applyLanguage(language, { animate = false, remember = false } = {}) {
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === selected));
     });
+    document.querySelectorAll('lg-navbar, lg-segmented').forEach((element) => element.refresh?.());
+    const glassSpeed = document.querySelector('lg-slider#demo-speed-range');
+    if (glassSpeed) {
+      glassSpeed.setAttribute('label', strings.speed_label);
+      glassSpeed.querySelector('input')?.setAttribute('aria-label', strings.speed_label);
+    }
     refreshSpeedDisplay();
     updateControlLabels();
   };
@@ -283,8 +302,27 @@ function showToast(message) {
 document.querySelectorAll('[data-lang]').forEach((button) => {
   button.addEventListener('click', () => applyLanguage(button.dataset.lang, { animate: true, remember: true }));
 });
-themeButton?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', { remember: true }));
+let themeTransition;
+themeButton?.addEventListener('click', () => {
+  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const changeTheme = () => applyTheme(nextTheme, { remember: true });
+  if (document.startViewTransition && !prefersReducedMotion()) {
+    themeTransition?.skipTransition();
+    const transition = document.startViewTransition(changeTheme);
+    themeTransition = transition;
+    transition.finished.catch(() => {}).finally(() => {
+      if (themeTransition === transition) themeTransition = null;
+    });
+  } else {
+    changeTheme();
+  }
+});
 if (menuButton && nav) {
+  const closeMenu = () => {
+    menuButton.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('open');
+    updateControlLabels();
+  };
   menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(open));
@@ -292,10 +330,87 @@ if (menuButton && nav) {
     updateControlLabels();
   });
   nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    menuButton.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
-    updateControlLabels();
+    closeMenu();
+    scheduleNavigationUpdate();
   }));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+  });
+  window.matchMedia('(min-width: 701px)').addEventListener?.('change', (event) => {
+    if (event.matches) closeMenu();
+  });
+}
+
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+const filterGroup = document.querySelector('lg-segmented.project-filters');
+const projectCards = [...document.querySelectorAll('.project-card[data-category]')];
+const projectCount = document.getElementById('project-count');
+filterButtons.forEach((button) => button.addEventListener('click', () => {
+  const filter = button.dataset.filter;
+  if (!filterGroup?.select) {
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  }
+  let count = 0;
+  projectCards.forEach((card) => {
+    const visible = filter === 'all' || card.dataset.category === filter;
+    card.hidden = !visible;
+    if (visible) {
+      count += 1;
+      card.classList.add('is-visible');
+    }
+  });
+  if (projectCount) projectCount.textContent = String(count).padStart(2, '0');
+  scheduleNavigationUpdate();
+}));
+
+const header = document.querySelector('.site-header');
+const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const trackedSections = [...document.querySelectorAll('main > section[id]')];
+let scrollFrame = 0;
+function updateNavigation() {
+  scrollFrame = 0;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+  header?.style.setProperty('--scroll-progress', String(progress));
+  const marker = (header?.getBoundingClientRect().height || 80) + window.innerHeight * 0.2;
+  let current = trackedSections[0]?.id;
+  trackedSections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= marker) current = section.id;
+  });
+  if (progress >= 0.995) current = trackedSections.at(-1)?.id;
+  const currentIndex = sectionLinks.findIndex((link) => link.hash === `#${current}`);
+  if (typeof nav?.setCurrent === 'function') {
+    nav.classList.toggle('no-current', currentIndex < 0);
+    if (nav.current !== currentIndex) nav.setCurrent(currentIndex);
+  }
+  sectionLinks.forEach((link) => {
+    if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleNavigationUpdate() {
+  if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateNavigation);
+}
+window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+window.addEventListener('resize', scheduleNavigationUpdate);
+window.addEventListener('load', scheduleNavigationUpdate);
+updateNavigation();
+
+if ('customElements' in window) {
+  customElements.whenDefined('lg-navbar').then(scheduleNavigationUpdate);
+  customElements.whenDefined('lg-segmented').then(() => {
+    if (!filterGroup) return;
+    const selected = filterButtons.find((button) => button.getAttribute('aria-pressed') === 'true');
+    if (selected) filterGroup.value = selected.value;
+    filterButtons.forEach((button) => button.removeAttribute('aria-pressed'));
+    filterGroup.refresh?.();
+  });
 }
 document.getElementById('share-btn')?.addEventListener('click', async () => {
   const strings = getStrings();
@@ -323,7 +438,7 @@ const yearElement = document.getElementById('year');
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
 const maneuverSelect = document.getElementById('demo-maneuver');
-const speedRange = document.getElementById('demo-speed-range');
+let speedRange = document.getElementById('demo-speed-range');
 const speedOutput = document.getElementById('demo-speed-output');
 const tftSpeed = document.getElementById('demo-speed');
 const oledSpeed = document.getElementById('oled-speed');
@@ -424,7 +539,35 @@ if (
       notificationButton.click();
     }
   });
+  document.getElementById('demo-reset')?.addEventListener('click', () => {
+    maneuverSelect.value = 'left';
+    speedRange.value = '32';
+    notificationInput.value = '';
+    clearTimeout(notificationTimer);
+    oledNotification.hidden = true;
+    oledNotification.textContent = '';
+    updateManeuver();
+    refreshSpeedDisplay();
+  });
   updateManeuver();
+}
+
+if (speedRange && 'customElements' in window) {
+  customElements.whenDefined('lg-slider').then(() => {
+    const nativeRange = speedRange;
+    if (!(nativeRange instanceof HTMLInputElement)) return;
+    const slider = document.createElement('lg-slider');
+    slider.id = nativeRange.id;
+    for (const name of ['min', 'max', 'step']) {
+      if (nativeRange.hasAttribute(name)) slider.setAttribute(name, nativeRange.getAttribute(name));
+    }
+    slider.setAttribute('value', nativeRange.value);
+    slider.setAttribute('label', getStrings().speed_label);
+    nativeRange.replaceWith(slider);
+    speedRange = slider;
+    slider.addEventListener('input', refreshSpeedDisplay);
+    refreshSpeedDisplay();
+  });
 }
 
 applyTheme(storageGet('ah51-theme') || 'dark');

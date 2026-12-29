@@ -1,0 +1,150 @@
+/* LiquidGlass optics, tuned for the Adaptive Horizon palette. */
+:root {
+  --lg-accent: #d2f782;
+  --lg-on: #b3e654;
+  --lg-surface: #213529;
+  --lg-track: #283e30;
+  --lg-track-off: #3a4d40;
+  --lg-text: #18241a;
+  --lg-text-muted: #b5c4b5;
+  --lg-on-glass: #eff7ea;
+  --lg-tint: rgba(165, 223, 145, .08);
+  --lg-indicator: rgba(176, 229, 121, .22);
+  --lg-focus: #c8f169;
+}
+html[data-theme='light'] {
+  --lg-accent: #386511;
+  --lg-surface: #e3efd7;
+  --lg-track: #dce9d3;
+  --lg-track-off: #c9d7bf;
+  --lg-text-muted: #52644f;
+  --lg-on-glass: #203121;
+  --lg-tint: rgba(120, 167, 95, .09);
+  --lg-indicator: rgba(132, 188, 80, .25);
+  --lg-focus: #3b6910;
+}
+
+.hero-lens {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: crosshair;
+  background: #1d3023;
+}
+.hero-lens .lg-lens__content {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 72% 80%, rgba(154, 220, 96, .28), transparent 46%),
+    radial-gradient(ellipse at 15% 10%, rgba(154, 228, 181, .18), transparent 45%),
+    #1d3023;
+}
+.hero-lens:not(:defined) { display: grid; place-items: center; }
+html[data-theme='light'] .hero-lens,
+html[data-theme='light'] .hero-lens .lg-lens__content {
+  background: radial-gradient(ellipse at 75% 75%, #d1eaa7, transparent 55%), linear-gradient(145deg, #fafff3, #deecd5);
+}
+.hero-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #a9d879;
+  opacity: .42;
+  pointer-events: none;
+}
+.hero-lens .chip-card { z-index: 1; }
+.hero-lens .lg-lens-shadow { z-index: 3; box-shadow: 0 10px 25px rgba(0, 0, 0, .26), inset 0 1px 2px rgba(255, 255, 255, .38); }
+.lens-hint {
+  position: absolute;
+  z-index: 5;
+  bottom: 18px;
+  left: 19px;
+  padding: 5px 9px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass-fill);
+  color: var(--text);
+  font: 10px var(--mono);
+  pointer-events: none;
+}
+
+lg-navbar.nav-links {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+}
+lg-navbar.nav-links > a, lg-navbar.nav-links .lg-nav__copy > span {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 18px;
+  font: 700 14px/36px var(--sans);
+  white-space: nowrap;
+}
+lg-navbar.nav-links > a::after { display: none; }
+lg-navbar.nav-links .lg-nav__copy { border-radius: 999px; }
+lg-navbar.nav-links .lg-nav__copy > span { color: var(--text); }
+lg-navbar.nav-links .lg-lens-shadow {
+  border: 1px solid var(--glass-edge);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18), inset 0 1px 2px var(--glass-shine);
+}
+lg-navbar.nav-links.no-current:not(:hover):not(:focus-within) .lg-nav__copy,
+lg-navbar.nav-links.no-current:not(:hover):not(:focus-within) .lg-lens-shadow { visibility: hidden; }
+
+lg-segmented.project-filters {
+  position: relative;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--lg-surface);
+  box-shadow: var(--glass-shadow);
+}
+lg-segmented.project-filters > button,
+lg-segmented.project-filters .lg-refract > span {
+  min-width: 0;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 17px;
+  background: transparent;
+  font: 700 13px/36px var(--sans);
+  white-space: nowrap;
+}
+lg-segmented.project-filters .lg-refract {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 21px;
+}
+lg-segmented.project-filters > button[aria-checked='true'] { color: var(--text); }
+.demo-control-group lg-slider { display: block; width: 100%; }
+lg-slider .lg-slider__track { border-radius: 999px; }
+lg-slider .lg-thumb { background: #e5ffc0; box-shadow: 0 2px 7px rgba(0, 0, 0, .3), inset 0 1px 2px white; }
+
+@media (max-width: 700px) {
+  lg-navbar.nav-links { padding: 8px 14px; border-radius: 18px; }
+  lg-navbar.nav-links > a { height: auto; padding: 12px 4px; line-height: 1.4; }
+  lg-navbar.nav-links .lg-surface,
+  lg-navbar.nav-links .lg-nav__copy,
+  lg-navbar.nav-links .lg-lens-shadow { display: none; }
+  lg-navbar.nav-links > a[aria-current='location'] { color: var(--accent-text); }
+}
+@media (max-width: 560px) {
+  .lens-hint { bottom: 12px; left: 12px; font-size: 8px; }
+  lg-segmented.project-filters > button,
+  lg-segmented.project-filters .lg-refract > span { padding: 0 9px; font-size: 12px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav-wrap, .project-card, .about-panel, .nav-demo-shell { background: var(--surface); }
+}
