@@ -1,15 +1,10 @@
-const CACHE_NAME = 'ah51-portfolio-v19';
+const CACHE_NAME = 'ah51-horizon-v20';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './glass.css',
-  './glass-optics.css',
-  './header-glass.js',
+  './assets/horizon-board.svg',
   './neko-section.js',
-  './neko-section.css',
-  './vendor/liquidglass/components.js',
-  './vendor/liquidglass/liquid-glass.js',
   './script.js',
   './profile-picture.png',
   './favicon.ico',

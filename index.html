@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101713">
+  <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Portofolio Adaptive Horizon 5.1 — proyek ESP32, embedded, audio, dan web.">
   <link rel="canonical" href="https://adaptivehorizon51.github.io/">
   <link rel="icon" type="image/png" href="profile-picture.png">
@@ -22,14 +22,11 @@
       if (savedTheme === 'light' || savedTheme === 'dark') {
         document.documentElement.dataset.theme = savedTheme;
         var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', savedTheme === 'dark' ? '#101713' : '#f4f5ef');
+        if (themeMeta) themeMeta.setAttribute('content', savedTheme === 'dark' ? '#0b1220' : '#f3f6fb');
       }
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="glass.css">
-  <link rel="stylesheet" href="glass-optics.css">
-  <link rel="stylesheet" href="neko-section.css">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -51,20 +48,19 @@
   <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
   <header class="site-header">
     <nav class="nav-wrap" aria-label="Navigasi utama" data-i18n-aria-label="nav_label">
-      <span class="header-glass" aria-hidden="true"></span>
       <a class="brand" href="#top" aria-label="Adaptive Horizon beranda" data-i18n-aria-label="brand_home">
-        <span class="brand-mark"><img src="profile-picture.png" alt="" width="40" height="40"></span>
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 24 20 15 35 24 20 33Z" fill="currentColor" opacity=".48"/><path d="M5 17 20 8 35 17 20 26Z" fill="currentColor"/><path d="M12 17 20 12 28 17 20 22Z" fill="#101c2d"/></svg></span>
         <span class="brand-name">Adaptive Horizon <small>5.1</small></span>
       </a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka navigasi">
         <span></span><span></span>
       </button>
-        <lg-navbar class="nav-links" id="site-nav" role="group" refraction="22" chroma="0.18" blur="1">
+        <div class="nav-links" id="site-nav" role="group">
         <a href="#work" data-i18n="nav_work">Proyek</a>
         <a href="#nav-demo" data-i18n="nav_demo">Demo</a>
         <a href="#about" data-i18n="nav_about">Tentang</a>
         <a href="#connect" data-i18n="nav_connect">Kontak</a>
-      </lg-navbar>
+      </div>
       <div class="nav-actions">
         <div class="language-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria-label="language_label">
           <button type="button" data-lang="id" data-i18n-aria-label="language_indonesian" aria-pressed="true">ID</button>
@@ -96,32 +92,20 @@
         </div>
         <div class="hero-meta"><span class="availability"><span></span><span data-i18n="hero_status">Sedang membangun hal baru</span></span><span class="meta-separator"></span><span data-i18n="hero_location">Berbasis di Indonesia</span></div>
       </div>
-      <div class="hero-art" aria-label="Ilustrasi papan sirkuit digital" data-i18n-aria-label="hero_art_label" role="img" data-reveal="scale">
-        <div class="hero-visual">
-        <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <svg class="hero-circuit" viewBox="0 0 520 395" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M0 82h82l39 39h66m-187-8h63l43 43h66M0 292h90l38-38h58M520 85h-72l-41 41h-68m181 25h-53l-44 44h-67M520 298h-89l-42-42h-50M155 0v43l36 36v39m172 277v-44l-36-36v-39"/>
-            <circle cx="187" cy="121" r="4"/><circle cx="172" cy="156" r="4"/><circle cx="186" cy="254" r="4"/>
-            <circle cx="339" cy="126" r="4"/><circle cx="356" cy="195" r="4"/><circle cx="339" cy="256" r="4"/>
-          </g>
-        </svg>
-        <div class="chip-card"><div class="chip-top"><span class="chip-light"></span><span>AH / 5.1</span><span class="chip-dots">•••</span></div><div class="chip-core"><span>ESP</span><b>32</b></div><div class="chip-bottom"><span>IOT</span><span>BUILD / 2026</span></div></div>
-        <span class="float-tag tag-firmware">C++ <i data-i18n="tag_firmware">firmware</i></span><span class="float-tag tag-audio">♫ <i data-i18n="tag_audio">audio</i></span><span class="float-tag tag-web">&lt;/&gt; <i data-i18n="tag_web">antarmuka web</i></span>
-        <span class="art-caption"><span data-i18n="flow_idea">IDE</span> <span class="art-arrow" aria-hidden="true">→</span> <span data-i18n="flow_prototype">PROTOTIPE</span> <span class="art-arrow" aria-hidden="true">→</span> <span data-i18n="flow_build">RACIKAN</span></span>
-        </div>
+      <div class="hero-art" aria-label="Ilustrasi papan sirkuit digital" data-i18n-aria-label="hero_art_label" role="img">
+        <img src="assets/horizon-board.svg" alt="" width="680" height="460" fetchpriority="high">
       </div>
       <div class="hero-bottom" data-reveal="fade"><span class="scroll-hint"><span class="scroll-line"></span><span data-i18n="scroll_hint">Gulir untuk menjelajah</span></span><span class="hero-index">01 / 05</span></div>
     </section>
 
     <section class="work-section section" id="work" aria-labelledby="work-title">
       <div class="section-heading" data-reveal="rise"><div><p class="eyebrow section-eyebrow" data-i18n="work_kicker">KARYA PILIHAN</p><h2 id="work-title" data-i18n="work_title">Proyek yang sedang saya bangun.</h2></div><span class="section-count" aria-live="polite"><span id="project-count">04</span> <i data-i18n="project_count">PROYEK</i></span></div>
-      <lg-segmented class="project-filters" value="all" aria-label="Filter proyek" data-i18n-aria-label="filter_label" refraction="12" chroma="0.16" specular="0.85">
+      <div class="project-filters" role="group" aria-label="Filter proyek" data-i18n-aria-label="filter_label">
         <button type="button" value="all" data-filter="all" data-i18n="filter_all" aria-pressed="true">Semua</button>
         <button type="button" value="audio" data-filter="audio" data-i18n="filter_audio" aria-pressed="false">Audio</button>
         <button type="button" value="display" data-filter="display" data-i18n="filter_display" aria-pressed="false">Display</button>
         <button type="button" value="navigation" data-filter="navigation" data-i18n="filter_navigation" aria-pressed="false">Navigasi</button>
-      </lg-segmented>
+      </div>
       <div class="project-grid">
         <article class="project-card audio-project" data-category="audio" data-reveal="rise">
           <div class="project-visual audio-visual" aria-hidden="true"><div class="visual-topline"><span>HORIZON / AUDIO</span><span>ESP32 · A2DP</span></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-footer"><span data-i18n="wireless_receiver">PENERIMA AUDIO NIRKABEL</span><span class="visual-live"><i></i> <span data-i18n="ready_to_play">SIAP DIPUTAR</span></span></div></div>
@@ -221,7 +205,5 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js" defer></script>
   <script src="neko-section.js" defer></script>
-  <script type="module" src="vendor/liquidglass/components.js"></script>
-  <script type="module" src="header-glass.js"></script>
 </body>
 </html>

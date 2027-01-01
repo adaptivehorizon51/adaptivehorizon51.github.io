@@ -276,7 +276,7 @@ function getInitialLanguage() {
 function applyTheme(theme, { remember = false } = {}) {
   const selected = theme === 'light' ? 'light' : 'dark';
   root.dataset.theme = selected;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', selected === 'dark' ? '#101713' : '#f4f5ef');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', selected === 'dark' ? '#0b1220' : '#f3f6fb');
   if (remember) storageSet('ah51-theme', selected);
   updateControlLabels();
 }
@@ -346,13 +346,13 @@ if (menuButton && nav) {
   document.addEventListener('click', (event) => {
     if (nav.classList.contains('open') && !nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
   });
-  window.matchMedia('(min-width: 701px)').addEventListener?.('change', (event) => {
+  window.matchMedia('(min-width: 801px)').addEventListener?.('change', (event) => {
     if (event.matches) closeMenu();
   });
 }
 
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const filterGroup = document.querySelector('lg-segmented.project-filters');
+const filterGroup = document.querySelector('.project-filters');
 const projectCards = [...document.querySelectorAll('.project-card[data-category]')];
 const projectCount = document.getElementById('project-count');
 filterButtons.forEach((button) => button.addEventListener('click', () => {
@@ -406,16 +406,6 @@ window.addEventListener('resize', scheduleNavigationUpdate);
 window.addEventListener('load', scheduleNavigationUpdate);
 updateNavigation();
 
-if ('customElements' in window) {
-  customElements.whenDefined('lg-navbar').then(scheduleNavigationUpdate);
-  customElements.whenDefined('lg-segmented').then(() => {
-    if (!filterGroup) return;
-    const selected = filterButtons.find((button) => button.getAttribute('aria-pressed') === 'true');
-    if (selected) filterGroup.value = selected.value;
-    filterButtons.forEach((button) => button.removeAttribute('aria-pressed'));
-    filterGroup.refresh?.();
-  });
-}
 document.getElementById('share-btn')?.addEventListener('click', async () => {
   const strings = getStrings();
   if (navigator.share) {
@@ -554,24 +544,6 @@ if (
     refreshSpeedDisplay();
   });
   updateManeuver();
-}
-
-if (speedRange && 'customElements' in window) {
-  customElements.whenDefined('lg-slider').then(() => {
-    const nativeRange = speedRange;
-    if (!(nativeRange instanceof HTMLInputElement)) return;
-    const slider = document.createElement('lg-slider');
-    slider.id = nativeRange.id;
-    for (const name of ['min', 'max', 'step']) {
-      if (nativeRange.hasAttribute(name)) slider.setAttribute(name, nativeRange.getAttribute(name));
-    }
-    slider.setAttribute('value', nativeRange.value);
-    slider.setAttribute('label', getStrings().speed_label);
-    nativeRange.replaceWith(slider);
-    speedRange = slider;
-    slider.addEventListener('input', refreshSpeedDisplay);
-    refreshSpeedDisplay();
-  });
 }
 
 applyTheme(storageGet('ah51-theme') || 'dark');
